@@ -1,0 +1,15 @@
+{
+  "root": "[CWD]/lib",
+  "file_count": 1,
+  "total_bytes": 73,
+  "error_count": 1,
+  "warning_count": 0,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "missing_reference",
+      "path": "psx/Game (USA).cue",
+      "detail": "Line 1: Missing regular file (paths are case-sensitive): Game (USA).bin"
+    }
+  ]
+}

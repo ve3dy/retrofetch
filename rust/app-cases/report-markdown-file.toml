@@ -1,0 +1,5 @@
+bin.name = "retrofetch-cli"
+args = ["report", "--format", "markdown", "--console", "nes", "--output", "out/cov.md", "--config", "sandbox/config.yml"]
+status.code = 0
+fs.sandbox = true
+fs.base = "report-markdown-file.in"

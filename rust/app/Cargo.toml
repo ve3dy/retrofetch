@@ -1,0 +1,49 @@
+[package]
+name = "retrofetch-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Retrofetch pure Rust CLI & interactive TUI"
+
+[lib]
+name = "retrofetch_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "retrofetch-cli"
+path = "src/main.rs"
+
+[[bin]]
+name = "retrofetch"
+path = "src/bin/retrofetch.rs"
+
+[features]
+default = []
+impersonate = ["retrofetch-sources/impersonate"]
+
+[dependencies]
+retrofetch-core.workspace = true
+retrofetch-sources.workspace = true
+retrofetch-tui.workspace = true
+clap.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+indicatif.workspace = true
+unicode-width.workspace = true
+rustls.workspace = true
+rayon.workspace = true
+dirs.workspace = true
+crossterm.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

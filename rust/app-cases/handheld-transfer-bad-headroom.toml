@@ -1,0 +1,5 @@
+bin.name = "retrofetch-cli"
+args = ["handheld", "transfer", "lib", "--destination", "/storage/emulated/0/ROMs", "--serial", "FAKE123", "--headroom-gib", "-1.0"]
+status.code = 2
+fs.sandbox = true
+fs.base = "handheld-transfer-bad-headroom.in"

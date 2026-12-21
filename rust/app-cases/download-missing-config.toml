@@ -1,0 +1,4 @@
+bin.name = "retrofetch-cli"
+args = ["download", "--console", "nes", "--dry-run", "--config", "sandbox/missing.yml"]
+status.code = 2
+fs.sandbox = true

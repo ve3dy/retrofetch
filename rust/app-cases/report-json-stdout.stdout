@@ -1,0 +1,1847 @@
+{
+  "timestamp": "[..]",
+  "class_totals": {
+    "A": 64,
+    "B": 21,
+    "C": 8,
+    "D": 20,
+    "E": 54,
+    "F": 15
+  },
+  "status_totals": {
+    "acquired": 1,
+    "failed": 1,
+    "pending": 0,
+    "skipped": 89,
+    "unverified": 0
+  },
+  "consoles": [
+    {
+      "shortname": "3do",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "adam",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "amiga",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "amiga1200",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "amiga600",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "amigacd32",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "amstradcpc",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "androidapps",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "androidgames",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "apple2",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "apple2gs",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "arcade",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "arcadia",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "archimedes",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "arduboy",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "astrocde",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atari2600",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atari5200",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atari7800",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atari800",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atarijaguar",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atarilynx",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atarist",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "atarixe",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "atomiswave",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "bbcmicro",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "c64",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "cdimono1",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "cdtv",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "chailove",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "channelf",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "coco",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "colecovision",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "consolearcade",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "cps",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "cps1",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "cps2",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "cps3",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "crvision",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "daphne",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "doom",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "dos",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "dragon32",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "dreamcast",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "easyrpg",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "electron",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "emulators",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "epic",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "famicom",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "fba",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "fbneo",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "fds",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "flash",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "fm7",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "fmtowns",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "gamate",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gameandwatch",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "gamecom",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gamegear",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gb",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gba",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gbc",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gc",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "genesis",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gmaster",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "gx4000",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "intellivision",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "j2me",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "laserdisc",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "lcdgames",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "lowresnx",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "lutro",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "macintosh",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "mame",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "mark3",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "mastersystem",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "megacd",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "megacdjp",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "megadrive",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "megadrivejp",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "megaduck",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "mess",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "model2",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "model3",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "moto",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "msx",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "msx1",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "msx2",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "msxturbor",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "multivision",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "n3ds",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "n64",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "n64dd",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "naomi",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "naomi2",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "naomigd",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "nds",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "neogeo",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "neogeocd",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "neogeocdjp",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "nes",
+      "class": "A",
+      "target": 2,
+      "acquired": 1,
+      "unverified": 0,
+      "failed": 1,
+      "pending": 0,
+      "status": "1/2 acquired, 1 failed"
+    },
+    {
+      "shortname": "ngage",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "ngp",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "ngpc",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "odyssey2",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "openbor",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "oric",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "palm",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "pc",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "pc88",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "pc98",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "pcarcade",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "pcengine",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "pcenginecd",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "pcfx",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "pico8",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "plus4",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "pokemini",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "ports",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "ps2",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "ps3",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "ps5",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "psp",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "psvita",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "psx",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "pv1000",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "quake",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "samcoupe",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "satellaview",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "saturn",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "saturnjp",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "scummvm",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "scv",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "sega32x",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "sega32xjp",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "sega32xna",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "segacd",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "sfc",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "sg-1000",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "sgb",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "snes",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "snesna",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "spectravideo",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "steam",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "stv",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "sufami",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "supergrafx",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "supervision",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "supracan",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "switch",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "switch2",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "symbian",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "tanodragon",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "tg-cd",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "tg16",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "ti99",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "tic80",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "to8",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "type-x",
+      "class": "D",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Arcade romset-versioning model out of scope for v1"
+    },
+    {
+      "shortname": "uzebox",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "vectrex",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "vic20",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "videopac",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "vircon32",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "virtualboy",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "vpinball",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "vsmile",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "wasm4",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "wii",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "wiiu",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "windows",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "windows3x",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "windows9x",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "wonderswan",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "wonderswancolor",
+      "class": "A",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "x1",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "x68000",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "xbox",
+      "class": "B",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "xboxseriesx",
+      "class": "C",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "not run"
+    },
+    {
+      "shortname": "zmachine",
+      "class": "F",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Fantasy/homebrew/mobile platform - different distribution ecosystem"
+    },
+    {
+      "shortname": "zx81",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    },
+    {
+      "shortname": "zxspectrum",
+      "class": "E",
+      "target": 0,
+      "acquired": 0,
+      "unverified": 0,
+      "failed": 0,
+      "pending": 0,
+      "status": "SKIPPED: Home computer / engine / port - ROM download model not applicable"
+    }
+  ],
+  "failed_games": [
+    {
+      "console": "nes",
+      "title": "Metroid",
+      "reason": "not_found"
+    }
+  ]
+}

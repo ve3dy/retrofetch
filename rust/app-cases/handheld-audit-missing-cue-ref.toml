@@ -1,0 +1,5 @@
+bin.name = "retrofetch-cli"
+args = ["handheld", "audit", "lib"]
+status.code = 1
+fs.sandbox = true
+fs.base = "handheld-audit-missing-cue-ref.in"

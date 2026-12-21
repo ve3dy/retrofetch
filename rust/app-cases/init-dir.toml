@@ -1,0 +1,4 @@
+bin.name = "retrofetch-cli"
+args = ["init", "--dir", "init_out"]
+status.code = 0
+fs.sandbox = true

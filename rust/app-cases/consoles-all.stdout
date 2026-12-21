@@ -1,0 +1,318 @@
+                              Configured Consoles                               
+┏━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Shortname       ┃ Name                     ┃ Class ┃ Sources                 ┃
+┡━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 3do             │ 3DO Interactive          │   B   │ minerva, romsfun,       │
+│                 │ Multiplayer              │       │ romsretro               │
+│ adam            │ Coleco Adam              │   E   │ -                       │
+│ amiga           │ Commodore Amiga          │   E   │ -                       │
+│ amiga1200       │ Commodore Amiga 1200     │   E   │ -                       │
+│ amiga600        │ Commodore Amiga 600      │   E   │ -                       │
+│ amigacd32       │ Commodore Amiga CD32     │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ amstradcpc      │ Amstrad CPC              │   E   │ -                       │
+│ androidapps     │ Android Apps             │   F   │ -                       │
+│ androidgames    │ Android Games            │   F   │ -                       │
+│ apple2          │ Apple II                 │   E   │ -                       │
+│ apple2gs        │ Apple IIGS               │   E   │ -                       │
+│ arcade          │ Arcade                   │   D   │ -                       │
+│ arcadia         │ Emerson Arcadia 2001     │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ archimedes      │ Acorn Archimedes         │   E   │ -                       │
+│ arduboy         │ Arduboy Miniature Game   │   F   │ -                       │
+│                 │ System                   │       │                         │
+│ astrocde        │ Bally Astrocade          │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ atari2600       │ Atari 2600               │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ atari5200       │ Atari 5200               │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ atari7800       │ Atari 7800 ProSystem     │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ atari800        │ Atari 800                │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ atarijaguar     │ Atari Jaguar             │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ atarilynx       │ Atari Lynx               │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ atarist         │ Atari ST                 │   E   │ -                       │
+│ atarixe         │ Atari XE                 │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ atomiswave      │ Sammy Corporation        │   D   │ -                       │
+│                 │ Atomiswave               │       │                         │
+│ bbcmicro        │ Acorn Computers BBC      │   E   │ -                       │
+│                 │ Micro                    │       │                         │
+│ c64             │ Commodore 64             │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom                 │
+│ cdimono1        │ Philips CD-i             │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ cdtv            │ Commodore CDTV           │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ chailove        │ ChaiLove Game Engine     │   E   │ -                       │
+│ channelf        │ Fairchild Channel F      │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ coco            │ Tandy Color Computer     │   E   │ -                       │
+│ colecovision    │ Coleco ColecoVision      │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ consolearcade   │ Console Arcade Systems   │   D   │ -                       │
+│ cps             │ Capcom Play System       │   D   │ -                       │
+│ cps1            │ Capcom Play System I     │   D   │ -                       │
+│ cps2            │ Capcom Play System II    │   D   │ -                       │
+│ cps3            │ Capcom Play System III   │   D   │ -                       │
+│ crvision        │ VTech CreatiVision       │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ daphne          │ Daphne Arcade LaserDisc  │   D   │ -                       │
+│                 │ Emulator                 │       │                         │
+│ doom            │ Doom                     │   E   │ -                       │
+│ dos             │ DOS (PC)                 │   E   │ -                       │
+│ dragon32        │ Dragon Data Dragon 32    │   E   │ -                       │
+│ dreamcast       │ Sega Dreamcast           │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ easyrpg         │ EasyRPG Game Engine      │   E   │ -                       │
+│ electron        │ Acorn Electron           │   E   │ -                       │
+│ emulators       │ Emulators                │   E   │ -                       │
+│ epic            │ Epic Games Store         │   E   │ -                       │
+│ famicom         │ Nintendo Family Computer │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ fba             │ FinalBurn Alpha          │   D   │ -                       │
+│ fbneo           │ FinalBurn Neo            │   D   │ -                       │
+│ fds             │ Nintendo Famicom Disk    │   A   │ minerva, romsfun,       │
+│                 │ System                   │       │ romsretro               │
+│ flash           │ Adobe Flash              │   F   │ -                       │
+│ fm7             │ Fujitsu FM-7             │   E   │ -                       │
+│ fmtowns         │ Fujitsu FM Towns         │   E   │ -                       │
+│ gamate          │ Bit Corporation Gamate   │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ gameandwatch    │ Nintendo Game and Watch  │   E   │ -                       │
+│ gamecom         │ Tiger Electronics        │   A   │ minerva, archive_org,   │
+│                 │ Game.com                 │       │ romsfun, romsretro      │
+│ gamegear        │ Sega Game Gear           │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ gb              │ Nintendo Game Boy        │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ gba             │ Nintendo Game Boy        │   A   │ minerva, romsfun,       │
+│                 │ Advance                  │       │ romsretro, vimm         │
+│ gbc             │ Nintendo Game Boy Color  │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ gc              │ Nintendo GameCube        │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ genesis         │ Sega Genesis             │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ gmaster         │ Hartung Game Master      │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ gx4000          │ Amstrad GX4000           │   E   │ -                       │
+│ intellivision   │ Mattel Electronics       │   A   │ minerva, archive_org,   │
+│                 │ Intellivision            │       │ romsfun, romsretro      │
+│ j2me            │ Java 2 Micro Edition     │   F   │ -                       │
+│                 │ (J2ME)                   │       │                         │
+│ laserdisc       │ LaserDisc Games          │   D   │ -                       │
+│ lcdgames        │ LCD Handheld Games       │   E   │ -                       │
+│ lowresnx        │ LowRes NX Fantasy        │   F   │ -                       │
+│                 │ Console                  │       │                         │
+│ lutro           │ Lutro Game Engine        │   E   │ -                       │
+│ macintosh       │ Apple Macintosh          │   E   │ -                       │
+│ mame            │ Multiple Arcade Machine  │   D   │ -                       │
+│                 │ Emulator                 │       │                         │
+│ mark3           │ Sega Mark III            │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ mastersystem    │ Sega Master System       │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ megacd          │ Sega Mega-CD             │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ megacdjp        │ Sega Mega-CD             │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ megadrive       │ Sega Mega Drive          │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ megadrivejp     │ Sega Mega Drive          │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ megaduck        │ Creatronic Mega Duck     │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ mess            │ Multi Emulator Super     │   E   │ -                       │
+│                 │ System                   │       │                         │
+│ model2          │ Sega Model 2             │   D   │ -                       │
+│ model3          │ Sega Model 3             │   D   │ -                       │
+│ moto            │ Thomson MO/TO Series     │   E   │ -                       │
+│ msx             │ MSX                      │   E   │ -                       │
+│ msx1            │ MSX1                     │   E   │ -                       │
+│ msx2            │ MSX2                     │   E   │ -                       │
+│ msxturbor       │ MSX Turbo R              │   E   │ -                       │
+│ multivision     │ Othello Multivision      │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ n3ds            │ Nintendo 3DS             │   C   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ n64             │ Nintendo 64              │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ n64dd           │ Nintendo 64DD            │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ naomi           │ Sega NAOMI               │   D   │ -                       │
+│ naomi2          │ Sega NAOMI 2             │   D   │ -                       │
+│ naomigd         │ Sega NAOMI GD-ROM        │   D   │ -                       │
+│ nds             │ Nintendo DS              │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ neogeo          │ SNK Neo Geo              │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom                 │
+│ neogeocd        │ SNK Neo Geo CD           │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom      │
+│ neogeocdjp      │ SNK Neo Geo CD           │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom      │
+│ nes             │ Nintendo Entertainment   │   A   │ minerva, romsfun,       │
+│                 │ System                   │       │ romsretro, vimm         │
+│ ngage           │ Nokia N-Gage             │   F   │ -                       │
+│ ngp             │ SNK Neo Geo Pocket       │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom                 │
+│ ngpc            │ SNK Neo Geo Pocket Color │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom                 │
+│ odyssey2        │ Magnavox Odyssey 2       │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ openbor         │ OpenBOR Game Engine      │   E   │ -                       │
+│ oric            │ Tangerine Computer       │   E   │ -                       │
+│                 │ Systems Oric             │       │                         │
+│ palm            │ Palm OS                  │   F   │ -                       │
+│ pc              │ IBM PC                   │   E   │ -                       │
+│ pc88            │ NEC PC-8800 Series       │   E   │ -                       │
+│ pc98            │ NEC PC-9800 Series       │   E   │ -                       │
+│ pcarcade        │ PC Arcade Systems        │   D   │ -                       │
+│ pcengine        │ NEC PC Engine            │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ pcenginecd      │ NEC PC Engine CD         │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ pcfx            │ NEC PC-FX                │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ pico8           │ PICO-8 Fantasy Console   │   F   │ -                       │
+│ plus4           │ Commodore Plus/4         │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ pokemini        │ Nintendo Pokémon Mini    │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ ports           │ Ports                    │   E   │ -                       │
+│ ps2             │ Sony PlayStation 2       │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ ps3             │ Sony PlayStation 3       │   C   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ ps5             │ Sony PlayStation 5       │   C   │ romslab                 │
+│ psp             │ Sony PlayStation         │   B   │ minerva, romsfun,       │
+│                 │ Portable                 │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ psvita          │ Sony PlayStation Vita    │   C   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ psx             │ Sony PlayStation         │   B   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ coolrom, vimm           │
+│ pv1000          │ Casio PV-1000            │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ quake           │ Quake                    │   E   │ -                       │
+│ samcoupe        │ MGT SAM Coupé            │   E   │ -                       │
+│ satellaview     │ Nintendo Satellaview     │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ saturn          │ Sega Saturn              │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ saturnjp        │ Sega Saturn              │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ scummvm         │ ScummVM Game Engine      │   E   │ -                       │
+│ scv             │ Epoch Super Cassette     │   A   │ minerva, archive_org,   │
+│                 │ Vision                   │       │ romsfun, romsretro      │
+│ sega32x         │ Sega Mega Drive 32X      │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ vimm                    │
+│ sega32xjp       │ Sega Super 32X           │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ vimm                    │
+│ sega32xna       │ Sega Genesis 32X         │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ vimm                    │
+│ segacd          │ Sega CD                  │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, coolrom,     │
+│                 │                          │       │ vimm                    │
+│ sfc             │ Nintendo SFC (Super      │   A   │ minerva, romsfun,       │
+│                 │ Famicom)                 │       │ romsretro               │
+│ sg-1000         │ Sega SG-1000             │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ sgb             │ Nintendo Super Game Boy  │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ snes            │ Nintendo SNES (Super     │   A   │ minerva, romsfun,       │
+│                 │ Nintendo)                │       │ romsretro, vimm         │
+│ snesna          │ Nintendo SNES (Super     │   A   │ minerva, romsfun,       │
+│                 │ Nintendo)                │       │ romsretro               │
+│ spectravideo    │ Spectravideo             │   E   │ -                       │
+│ steam           │ Valve Steam              │   E   │ -                       │
+│ stv             │ Sega Titan Video Game    │   D   │ -                       │
+│                 │ System                   │       │                         │
+│ sufami          │ Bandai SuFami Turbo      │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ supergrafx      │ NEC SuperGrafx           │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ supervision     │ Watara Supervision       │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ supracan        │ Funtech Super A'Can      │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ switch          │ Nintendo Switch          │   C   │ romsfun, romsretro,     │
+│                 │                          │       │ romsim, romslab,        │
+│                 │                          │       │ telegram                │
+│ switch2         │ Nintendo Switch 2        │   C   │ romsim, romslab         │
+│ symbian         │ Symbian                  │   F   │ -                       │
+│ tanodragon      │ Tano Dragon              │   E   │ -                       │
+│ tg-cd           │ NEC TurboGrafx-CD        │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ tg16            │ NEC TurboGrafx-16        │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro,     │
+│                 │                          │       │ vimm                    │
+│ ti99            │ Texas Instruments TI-99  │   E   │ -                       │
+│ tic80           │ TIC-80 Fantasy Computer  │   F   │ -                       │
+│ to8             │ Thomson TO8              │   E   │ -                       │
+│ type-x          │ Taito Type X             │   D   │ -                       │
+│ uzebox          │ Uzebox Open Source       │   F   │ -                       │
+│                 │ Console                  │       │                         │
+│ vectrex         │ GCE Vectrex              │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ vic20           │ Commodore VIC-20         │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ videopac        │ Philips Videopac G7000   │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ vircon32        │ Vircon32 Virtual Console │   F   │ -                       │
+│ virtualboy      │ Nintendo Virtual Boy     │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ vpinball        │ Visual Pinball           │   E   │ -                       │
+│ vsmile          │ VTech V.Smile            │   A   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ wasm4           │ WASM-4 Fantasy Console   │   F   │ -                       │
+│ wii             │ Nintendo Wii             │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ wiiu            │ Nintendo Wii U           │   C   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro, vimm         │
+│ windows         │ Microsoft Windows        │   E   │ -                       │
+│ windows3x       │ Microsoft Windows 3.x    │   E   │ -                       │
+│ windows9x       │ Microsoft Windows 9x     │   E   │ -                       │
+│ wonderswan      │ Bandai WonderSwan        │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ wonderswancolor │ Bandai WonderSwan Color  │   A   │ minerva, archive_org,   │
+│                 │                          │       │ romsfun, romsretro      │
+│ x1              │ Sharp X1                 │   E   │ -                       │
+│ x68000          │ Sharp X68000             │   E   │ -                       │
+│ xbox            │ Microsoft Xbox           │   B   │ minerva, romsfun,       │
+│                 │                          │       │ romsretro               │
+│ xboxseriesx     │ Microsoft Xbox Series    │   C   │ romslab                 │
+│                 │ X|S                      │       │                         │
+│ zmachine        │ Infocom Z-machine        │   F   │ -                       │
+│ zx81            │ Sinclair ZX81            │   E   │ -                       │
+│ zxspectrum      │ Sinclair ZX Spectrum     │   E   │ -                       │
+└─────────────────┴──────────────────────────┴───────┴─────────────────────────┘

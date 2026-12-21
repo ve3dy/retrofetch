@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <defs>
+    <!-- Primary archival emerald-teal to deep petrol squircle surface -->
+    <linearGradient id="bg-grad" x1="120" y1="64" x2="904" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AC89A"/>
+      <stop offset="48%" stop-color="#0E8C7A"/>
+      <stop offset="100%" stop-color="#094858"/>
+    </linearGradient>
+
+    <!-- Soft top-left ambient lift -->
+    <radialGradient id="bg-glow" cx="36%" cy="22%" r="62%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#6BF5CA" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#1AC89A" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#094858" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle inner top rim specular highlight -->
+    <linearGradient id="rim-grad" x1="512" y1="64" x2="512" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="76%" stop-color="#04222B" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#03171F" stop-opacity="0.38"/>
+    </linearGradient>
+
+    <!-- Tactile ivory-pearl cartridge shell -->
+    <linearGradient id="cart-shell" x1="340" y1="210" x2="720" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#DCE6EE"/>
+    </linearGradient>
+
+    <!-- Recessed obsidian-slate cartridge bay -->
+    <linearGradient id="bay-grad" x1="512" y1="382" x2="512" y2="736" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B131E"/>
+      <stop offset="100%" stop-color="#172538"/>
+    </linearGradient>
+
+    <!-- Luminous amber-gold fetch emblem -->
+    <linearGradient id="gold-grad" x1="512" y1="422" x2="512" y2="692" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD86B"/>
+      <stop offset="55%" stop-color="#F5B434"/>
+      <stop offset="100%" stop-color="#DE8C16"/>
+    </linearGradient>
+
+    <!-- Grounded directional drop shadow for cartridge shell -->
+    <filter id="cart-shadow" x="180" y="160" width="664" height="730" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#031C24" flood-opacity="0.42"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#031C24" flood-opacity="0.24"/>
+    </filter>
+
+    <!-- Subtle warm depth under gold emblem -->
+    <filter id="emblem-shadow" x="370" y="400" width="284" height="320" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#04080F" flood-opacity="0.45"/>
+    </filter>
+
+    <!-- Squircle clip -->
+    <clipPath id="squircle-clip">
+      <rect x="64" y="64" width="896" height="896" rx="206"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base squircle icon -->
+  <g clip-path="url(#squircle-clip)">
+    <rect x="64" y="64" width="896" height="896" rx="206" fill="url(#bg-grad)"/>
+    <rect x="64" y="64" width="896" height="896" rx="206" fill="url(#bg-glow)"/>
+    <!-- Subtle diagonal hardware light sweep -->
+    <path d="M64 64 H960 V370 C740 430 340 470 64 330 Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  </g>
+
+  <!-- Inner specular rim -->
+  <rect x="68" y="68" width="888" height="888" rx="202" stroke="url(#rim-grad)" stroke-width="8"/>
+
+  <!-- Notched archival game cartridge silhouette -->
+  <g filter="url(#cart-shadow)">
+    <!-- Chamfered top-right notch: classic handheld/console cartridge geometry -->
+    <path d="
+      M 304 224
+      H 640
+      C 650 224 660 228 667 235
+      L 749 317
+      C 756 324 760 334 760 344
+      V 764
+      C 760 784 744 800 724 800
+      H 300
+      C 280 800 264 784 264 764
+      V 264
+      C 264 242 282 224 304 224
+      Z" fill="url(#cart-shell)"/>
+
+    <!-- Subtle top edge highlight on cartridge shell -->
+    <path d="
+      M 304 227
+      H 639
+      C 648 227 657 231 664 238
+      L 746 320
+      C 753 327 757 335 757 344
+      V 764
+      C 757 782 742 797 724 797
+      H 300
+      C 282 797 267 782 267 764
+      V 264
+      C 267 244 284 227 304 227
+      Z" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="4"/>
+  </g>
+
+  <!-- Tactile hardware grip grooves (3 molded ridges) -->
+  <g>
+    <rect x="318" y="272" width="276" height="14" rx="7" fill="#C4D4DF"/>
+    <rect x="318" y="272" width="276" height="5" rx="2.5" fill="#AEBFCC"/>
+    <rect x="318" y="302" width="276" height="14" rx="7" fill="#C4D4DF"/>
+    <rect x="318" y="302" width="276" height="5" rx="2.5" fill="#AEBFCC"/>
+    <rect x="318" y="332" width="234" height="14" rx="7" fill="#C4D4DF"/>
+    <rect x="318" y="332" width="234" height="5" rx="2.5" fill="#AEBFCC"/>
+  </g>
+
+  <!-- Recessed obsidian label bay -->
+  <rect x="318" y="384" width="388" height="358" rx="30" fill="url(#bay-grad)"/>
+  <rect x="320" y="386" width="384" height="354" rx="28" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="4"/>
+
+  <!-- Signature Amber-Gold Fetch Chevron + Verified Dock Bar -->
+  <g filter="url(#emblem-shadow)">
+    <!-- Vertical shaft + sculpted downward chevron -->
+    <path d="
+      M 512 434
+      V 598"
+      stroke="url(#gold-grad)" stroke-width="52" stroke-linecap="round"/>
+    <path d="
+      M 426 524
+      L 512 610
+      L 598 524"
+      stroke="url(#gold-grad)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Solid dock / verified baseline bar -->
+    <rect x="412" y="654" width="200" height="34" rx="17" fill="url(#gold-grad)"/>
+  </g>
+
+  <!-- Tiny precision bottom cartridge pins indicator (ultra-subtle hardware authenticity) -->
+  <g fill="#B9C9D6">
+    <rect x="404" y="764" width="24" height="14" rx="4"/>
+    <rect x="444" y="764" width="24" height="14" rx="4"/>
+    <rect x="484" y="764" width="56" height="14" rx="4"/>
+    <rect x="556" y="764" width="24" height="14" rx="4"/>
+    <rect x="596" y="764" width="24" height="14" rx="4"/>
+  </g>
+</svg>

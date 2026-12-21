@@ -1,0 +1,4 @@
+bin.name = "retrofetch-cli"
+args = ["init", "--config", "cfg_dir/config.yml"]
+status.code = 0
+fs.sandbox = true

@@ -1,0 +1,53 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "retrofetch-cli",
+  "run": [
+    ".venv/bin/retrofetch"
+  ],
+  "normalize": [
+    "timestamps"
+  ],
+  "timeout_secs": 30,
+  "recorded": [
+    "example-001-download",
+    "example-002-download",
+    "example-003-verify",
+    "example-004-report",
+    "example-005-handheld",
+    "example-006-handheld",
+    "example-007-handheld",
+    "version",
+    "init-dir",
+    "init-config-path",
+    "init-skip-and-force",
+    "consoles-default",
+    "consoles-class-a",
+    "consoles-all",
+    "consoles-with-config",
+    "report-json-stdout",
+    "report-json-console",
+    "report-markdown-file",
+    "report-invalid-format",
+    "report-unknown-console",
+    "verify-nes-mismatch",
+    "verify-unknown-console",
+    "download-dry-run-cached",
+    "download-skipped-class",
+    "download-unknown-console",
+    "download-bad-limit",
+    "bios-unknown-console",
+    "bios-bad-limit",
+    "tui-non-tty",
+    "handheld-audit-clean",
+    "handheld-audit-missing-cue-ref",
+    "handheld-transfer-bad-dest",
+    "handheld-transfer-bad-headroom",
+    "handheld-inspect-bad-serial",
+    "verify-no-dat",
+    "report-default-markdown",
+    "consoles-class-e",
+    "download-missing-config",
+    "download-dry-run-flags"
+  ],
+  "stderr": "status-only"
+}

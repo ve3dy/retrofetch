@@ -1,0 +1,4 @@
+bin.name = "retrofetch-cli"
+args = ["handheld", "transfer", "./prepared-ROMs", "--serial", "SERIAL", "--destination", "/storage/CARD_UUID/ROMs", "--apply"]
+status.code = 2
+fs.sandbox = true

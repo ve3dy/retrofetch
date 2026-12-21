@@ -1,0 +1,36 @@
+[package]
+name = "retrofetch-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde-saphyr.workspace = true
+yaml-edit.workspace = true
+indexmap.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+regex.workspace = true
+html-escape.workspace = true
+tempfile.workspace = true
+dirs.workspace = true
+rayon.workspace = true
+tokio.workspace = true
+quick-xml.workspace = true
+crc32fast.workspace = true
+sha1.workspace = true
+md-5.workspace = true
+sha2.workspace = true
+digest.workspace = true
+hex.workspace = true
+zip.workspace = true
+sevenz-rust2.workspace = true
+tar.workspace = true
+flate2.workspace = true
+bzip2.workspace = true
+lzma-rust2.workspace = true
+unicode-width.workspace = true

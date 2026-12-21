@@ -1,0 +1,13 @@
+{
+  "schema": "rust-anything/front-door@1",
+  "name": "retrofetch-cli",
+  "commands": [
+    "consoles",
+    "download",
+    "handheld",
+    "init",
+    "report",
+    "verify"
+  ],
+  "units": []
+}

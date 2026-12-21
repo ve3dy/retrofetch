@@ -1,0 +1,5 @@
+Usage: retrofetch download [OPTIONS]
+Try 'retrofetch download --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value for '--limit': Input should be greater than or equal to 1      │
+╰──────────────────────────────────────────────────────────────────────────────╯

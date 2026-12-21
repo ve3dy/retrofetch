@@ -1,0 +1,4 @@
+bin.name = "retrofetch-cli"
+args = ["report", "--config", "config.yml", "--output", "coverage.md"]
+status.code = 2
+fs.sandbox = true

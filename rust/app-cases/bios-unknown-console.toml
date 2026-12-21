@@ -1,0 +1,5 @@
+bin.name = "retrofetch-cli"
+args = ["bios", "--console", "notreal", "--dry-run", "--config", "sandbox/config.yml"]
+status.code = 2
+fs.sandbox = true
+fs.base = "bios-unknown-console.in"

@@ -1,0 +1,40 @@
+[package]
+name = "retrofetch-sources"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = []
+impersonate = ["dep:wreq", "dep:wreq-util"]
+
+[dependencies]
+retrofetch-core.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+regex.workspace = true
+url.workspace = true
+html-escape.workspace = true
+percent-encoding.workspace = true
+tempfile.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+digest.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+rustls.workspace = true
+scraper.workspace = true
+zip.workspace = true
+wreq = { workspace = true, optional = true }
+wreq-util = { workspace = true, optional = true }
+
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
+wreq = { workspace = true, optional = true, features = ["prefix-symbols"] }

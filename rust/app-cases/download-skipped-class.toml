@@ -1,0 +1,5 @@
+bin.name = "retrofetch-cli"
+args = ["download", "--console", "adam", "--dry-run", "--config", "sandbox/config.yml"]
+status.code = 0
+fs.sandbox = true
+fs.base = "download-skipped-class.in"

@@ -1,0 +1,3 @@
+{
+  "error": "Destination must be /storage/VOLUME/ROMs[/subdir], without traversal."
+}

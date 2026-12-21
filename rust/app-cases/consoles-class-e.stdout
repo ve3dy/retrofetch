@@ -1,0 +1,59 @@
+                        Configured Consoles                         
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┓
+┃ Shortname    ┃ Name                            ┃ Class ┃ Sources ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━┩
+│ adam         │ Coleco Adam                     │   E   │ -       │
+│ amiga        │ Commodore Amiga                 │   E   │ -       │
+│ amiga1200    │ Commodore Amiga 1200            │   E   │ -       │
+│ amiga600     │ Commodore Amiga 600             │   E   │ -       │
+│ amstradcpc   │ Amstrad CPC                     │   E   │ -       │
+│ apple2       │ Apple II                        │   E   │ -       │
+│ apple2gs     │ Apple IIGS                      │   E   │ -       │
+│ archimedes   │ Acorn Archimedes                │   E   │ -       │
+│ atarist      │ Atari ST                        │   E   │ -       │
+│ bbcmicro     │ Acorn Computers BBC Micro       │   E   │ -       │
+│ chailove     │ ChaiLove Game Engine            │   E   │ -       │
+│ coco         │ Tandy Color Computer            │   E   │ -       │
+│ doom         │ Doom                            │   E   │ -       │
+│ dos          │ DOS (PC)                        │   E   │ -       │
+│ dragon32     │ Dragon Data Dragon 32           │   E   │ -       │
+│ easyrpg      │ EasyRPG Game Engine             │   E   │ -       │
+│ electron     │ Acorn Electron                  │   E   │ -       │
+│ emulators    │ Emulators                       │   E   │ -       │
+│ epic         │ Epic Games Store                │   E   │ -       │
+│ fm7          │ Fujitsu FM-7                    │   E   │ -       │
+│ fmtowns      │ Fujitsu FM Towns                │   E   │ -       │
+│ gameandwatch │ Nintendo Game and Watch         │   E   │ -       │
+│ gx4000       │ Amstrad GX4000                  │   E   │ -       │
+│ lcdgames     │ LCD Handheld Games              │   E   │ -       │
+│ lutro        │ Lutro Game Engine               │   E   │ -       │
+│ macintosh    │ Apple Macintosh                 │   E   │ -       │
+│ mess         │ Multi Emulator Super System     │   E   │ -       │
+│ moto         │ Thomson MO/TO Series            │   E   │ -       │
+│ msx          │ MSX                             │   E   │ -       │
+│ msx1         │ MSX1                            │   E   │ -       │
+│ msx2         │ MSX2                            │   E   │ -       │
+│ msxturbor    │ MSX Turbo R                     │   E   │ -       │
+│ openbor      │ OpenBOR Game Engine             │   E   │ -       │
+│ oric         │ Tangerine Computer Systems Oric │   E   │ -       │
+│ pc           │ IBM PC                          │   E   │ -       │
+│ pc88         │ NEC PC-8800 Series              │   E   │ -       │
+│ pc98         │ NEC PC-9800 Series              │   E   │ -       │
+│ ports        │ Ports                           │   E   │ -       │
+│ quake        │ Quake                           │   E   │ -       │
+│ samcoupe     │ MGT SAM Coupé                   │   E   │ -       │
+│ scummvm      │ ScummVM Game Engine             │   E   │ -       │
+│ spectravideo │ Spectravideo                    │   E   │ -       │
+│ steam        │ Valve Steam                     │   E   │ -       │
+│ tanodragon   │ Tano Dragon                     │   E   │ -       │
+│ ti99         │ Texas Instruments TI-99         │   E   │ -       │
+│ to8          │ Thomson TO8                     │   E   │ -       │
+│ vpinball     │ Visual Pinball                  │   E   │ -       │
+│ windows      │ Microsoft Windows               │   E   │ -       │
+│ windows3x    │ Microsoft Windows 3.x           │   E   │ -       │
+│ windows9x    │ Microsoft Windows 9x            │   E   │ -       │
+│ x1           │ Sharp X1                        │   E   │ -       │
+│ x68000       │ Sharp X68000                    │   E   │ -       │
+│ zx81         │ Sinclair ZX81                   │   E   │ -       │
+│ zxspectrum   │ Sinclair ZX Spectrum            │   E   │ -       │
+└──────────────┴─────────────────────────────────┴───────┴─────────┘

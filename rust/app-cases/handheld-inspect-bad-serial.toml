@@ -1,0 +1,4 @@
+bin.name = "retrofetch-cli"
+args = ["handheld", "inspect", "--serial", "-bad"]
+status.code = 2
+fs.sandbox = true

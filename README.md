@@ -1,118 +1,128 @@
-<p align="center">
-  <img src="docs/assets/retrofetch-logo.png" alt="Retrofetch logo" width="112">
-</p>
-
-<h1 align="center">Retrofetch</h1>
+<h1 align="center">
+  <img src="docs/assets/readme-banner.png" alt="Retrofetch — Retro game libraries, fetched & verified in Rust" width="100%">
+</h1>
 
 <p align="center">
-  <strong>Find and download retro games from multiple online providers in one place.</strong>
+  <a href="#quick-start"><b>Quick start</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#features">Features</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#keyboard-shortcuts">Shortcuts</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#cli">CLI</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#build-from-source"><b>Build</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#configuration">Config</a>
 </p>
 
 <p align="center">
-  <a href="#download">Download</a>
-  &middot; <a href="#quick-start">Quick start</a>
-  &middot; <a href="#development">Contribute</a>
+  Browse, queue, download, verify, and organize retro game libraries across 93 consoles from one fast native terminal app.
 </p>
-
-![Browsing games and building a queue in Retrofetch](docs/assets/game-browser.png)
-
-## Download
-
-Get the [latest release](https://gitlab.com/ve3dy/retrofetch/-/releases/permalink/latest). Packaged builds include Python—just download, extract or install, and open.
-
-| Platform | Download | Launch |
-|---|---|---|
-| Windows | [Installer](https://gitlab.com/ve3dy/retrofetch/-/releases/permalink/latest/downloads/RetrofetchSetup.exe) · [Portable](https://gitlab.com/ve3dy/retrofetch/-/releases/permalink/latest/downloads/Retrofetch.exe) | Run the installer, or open the portable EXE. |
-| Linux x86-64 | [Archive](https://gitlab.com/ve3dy/retrofetch/-/releases/permalink/latest/downloads/Retrofetch-linux-x86_64.tar.gz) | Extract, then run `./run-retrofetch.sh`. |
-| macOS | [Apple Silicon](https://gitlab.com/ve3dy/retrofetch/-/releases/permalink/latest/downloads/Retrofetch-macos-arm64.tar.gz) · [Intel](https://gitlab.com/ve3dy/retrofetch/-/releases/permalink/latest/downloads/Retrofetch-macos-x86_64.tar.gz) | Extract, then Control-click `Retrofetch.command` and choose **Open**. |
-
-On first launch, choose your library folders. Torrent downloads need qBittorrent; Retrofetch offers setup when it is missing.
-
-Builds are unsigned, so Windows or macOS may ask you to confirm the first launch. Download only from this repository.
 
 ## Quick start
 
-1. **Browse.** Search consoles with `/`, then open one with `Enter` from the results.
-2. **Queue.** Press `Space` on games you want. `Ctrl+A` queues all matching results.
-3. **Download.** Press `Enter` to review the queue, then `Enter` again to start.
-4. **Keep browsing.** `Esc` leaves progress without stopping downloads; `F6` brings it back.
+Build the native Rust binary (with full Chrome TLS impersonation enabled) and launch the interactive TUI:
 
-Keep Retrofetch open while downloading. Quitting asks to stop active transfers safely.
+```bash
+git clone https://github.com/ve3dy/retrofetch.git
+cd retrofetch
+cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch --features retrofetch-sources/impersonate
+./rust/target/release/retrofetch
+```
 
-## Download progress
+1. **First run.** Configure your `ROMs/` and `BIOS/` folders directly inside the terminal setup wizard (works locally and over SSH/tmux).
+2. **Browse & filter.** Filter consoles by media type (`c`: **Cartridge**, **Disc**, **Modern**) or list status (`l`), press `/` to fuzzy-search, or hit `Ctrl+K` to search games across all consoles at once.
+3. **Queue.** Press `Space` to queue games (`Ctrl+A` / `Ctrl+U` to queue or clear all matches).
+4. **Download.** Press `Enter` to review the queue and start transfers. `Esc` returns to browsing while downloads continue in the background; `F6` or `d` brings back the live transfer dashboard.
 
-![Completed, active, and queued downloads in Retrofetch](docs/assets/download-progress.png)
+## Features
 
-*Screenshots use demonstration data.*
-
-- Downloaded and already-present files leave the queue. Failed or cancelled items stay for retry.
-- Download history is saved; your selection queue starts fresh when you reopen the app.
-- **Not checked** means no matching DAT verification—not a failed download and not verified success.
-- Archives are kept by default. Extraction and BIOS downloads are separate opt-ins.
+- **Native Rust TUI & CLI (`ratatui` + `clap`)**: Instant startup, sub-millisecond fuzzy search (`frizbee`), viewport-virtualized tables over 10k+ titles, full keyboard + mouse support, and TrueColor / 256-color / 16-color terminal adaptation.
+- **Always-fresh catalogs (Stale-While-Revalidate)**: Cached game lists render immediately on launch while unloaded consoles and caches older than 10 minutes refresh quietly in the background (with per-host rate limiting, circuit breaking, and transient-error preservation).
+- **Ordered multi-provider fallback**: Routes Cartridge, Disc, and Modern tiers across configured HTTP archives, mirrors, and optional local qBittorrent torrent transfers.
+- **Safe, resumable transfers**: HTTP downloads write to `.part` files with validated `Range` (`206 Partial Content`) resume and atomic finalization. Local files are never clobbered.
+- **Honest DAT verification**: Verifies ROMs by CRC32, SHA-1, and MD5 against No-Intro and Redump XML DATs. Missing or unusable DATs are marked **Unverified**—never reported as verified. Archives are kept by default; extraction and BIOS downloads are explicit opt-ins.
+- **Android handheld workflow**: Inspect connected devices via ADB, audit installed libraries, and transfer missing ROMs additively with SHA-256 verification ([guide](docs/handheld-setup.md)).
 
 ## Keyboard shortcuts
 
 | Key | Action |
-|---|---|
-| `/` | Search consoles or games |
-| `Space` | Add or remove a game from the queue |
-| `Ctrl+A` / `Ctrl+U` | Queue or remove all matching results |
-| `F6` | Open current downloads |
-| `Esc` | Go back |
-| `?` | Show contextual help |
-| `q` / `Ctrl+C` | Quit |
+| --- | --- |
+| `/` | Fuzzy-filter consoles or games |
+| `Ctrl+K` | Omni-search across all cached game lists |
+| `Ctrl+P` | Open the command palette |
+| `c` / `l` | Cycle console **Type** (`Cartridge` / `Disc` / `Modern`) or **List** filter |
+| `Space` | Queue or unqueue the highlighted game |
+| `Ctrl+A` / `Ctrl+U` | Queue or clear all matching games |
+| `r` / `R` | Refresh highlighted console / force-refresh all game lists |
+| `Enter` | Open console, review queue, or confirm action |
+| `F6` / `d` | Open live transfers dashboard |
+| `b` / `h` / `C` | Open BIOS manager, Library History, or Coverage dashboard |
+| `,` / `D` | Open Settings editor or Dependency Setup (`qBittorrent`, `ADB`, `RAR`) |
+| `Esc` / `?` / `q` | Go back / contextual help / quit safely |
 
-The footer lists the shortcuts available on each screen. In search fields, `Enter` focuses the results.
+## CLI
 
-## Development
+Every major workflow is also scriptable from the command line:
 
-[Issues](https://gitlab.com/ve3dy/retrofetch/-/issues) and pull requests are welcome.
+```bash
+retrofetch init                                  # Create config.yml, overrides.yml, and dats/
+retrofetch consoles --class cartridge            # List consoles (aliases: cartridge|disc|modern or A|B|C)
+retrofetch download snes --limit 25              # Download top ranked titles for a console
+retrofetch bios psx                              # Opt-in BIOS download into BIOS/<console>
+retrofetch verify --all                          # Rescan local ROMs against DAT files
+retrofetch report --format markdown              # Export library coverage report
+retrofetch setup                                 # Inspect / install optional dependencies
+retrofetch handheld inspect                      # Inspect connected Android handheld via ADB
+```
+
+## Configuration
+
+Retrofetch reads `config.yml`, `overrides.yml`, and `consoles.yml`, keeping comments intact when saving from the TUI Settings screen (`,`). Start from [config.yml.example](config.yml.example), [overrides.yml.example](overrides.yml.example), and [.env.example](.env.example).
+
+- Library state persists per console at `roms_root/<console>/.retrofetch-state.json`.
+- Wantlist caches live under `cache/wantlists/` (set `RETROFETCH_NO_AUTO_SYNC=1` to disable launch background sync).
+- Torrent downloads integrate only with a loopback-bound local qBittorrent instance and never touch unrelated jobs.
+
+## Build from source
+
+Requires **Rust 1.93+** (Edition 2024).
+
+```bash
+# Release binary with Chrome TLS impersonation (recommended)
+cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch --features retrofetch-sources/impersonate
+
+# Standard release binary (rustls only)
+cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch
+
+# Quality gates
+cargo fmt --manifest-path rust/Cargo.toml --all -- --check
+cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings
+cargo test --manifest-path rust/Cargo.toml --workspace -q
+```
 
 <details>
-<summary>Run from source, test, or build</summary>
+<summary>Legacy Python reference implementation (Python 3.10–3.13)</summary>
 
-Use Python **3.10–3.13**.
+The repository also retains the original Python CLI/TUI reference under `retrofetch/`:
 
 ```bash
-git clone https://gitlab.com/ve3dy/retrofetch.git
-cd retrofetch
 python -m venv .venv
-```
-
-Activate with `. .venv/bin/activate` on Linux/macOS, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then:
-
-```bash
-python -m pip install -e ".[build]" pytest ruff==0.16.6 pyright
+. .venv/bin/activate   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -e . pytest ruff==0.16.6 pyright
 python -m retrofetch --help
-python -m retrofetch tui
-```
-
-Release verification gates:
-
-```bash
-python -m pytest -q
-python -m ruff check .
-pyright
-```
-
-Build a portable app for the current platform:
-
-```bash
-python -m PyInstaller --clean --noconfirm packaging/retrofetch.spec
-```
-
-Build the Windows installer:
-
-```powershell
-.\packaging\build_windows.ps1 -InstallTools
+python -m pytest -q && python -m ruff check . && pyright
 ```
 
 </details>
 
-Retrofetch prepares your library; it is not an emulator. Games and firmware are not bundled. Use authorized content and respect source terms.
+## Repositories & legal notice
+
+Retrofetch is mirrored on both [GitHub](https://github.com/ve3dy/retrofetch) and [GitLab](https://gitlab.com/ve3dy/retrofetch).
+
+Retrofetch prepares and verifies your library; it is not an emulator. Games and firmware are not bundled. Use authorized content and respect provider terms.
 
 ## License
 
-[MIT](LICENSE) &copy; 2026 ve3dy
-
-*Tip: [Automate Android handheld setup with an AI agent](docs/handheld-setup.md).*
+[MIT](LICENSE) &copy; 2026 Ve3dy

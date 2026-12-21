@@ -1,0 +1,5 @@
+bin.name = "retrofetch-cli"
+args = ["report", "--console", "notreal", "--config", "sandbox/config.yml"]
+status.code = 2
+fs.sandbox = true
+fs.base = "report-unknown-console.in"

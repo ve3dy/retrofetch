@@ -1,0 +1,5 @@
+bin.name = "retrofetch-cli"
+args = ["verify", "--console", "psx", "--config", "sandbox/config.yml"]
+status.code = 0
+fs.sandbox = true
+fs.base = "verify-no-dat.in"
