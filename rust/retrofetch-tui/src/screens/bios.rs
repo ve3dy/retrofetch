@@ -16,7 +16,7 @@ use crate::theme::StatusKind;
 #[must_use]
 pub fn hints(_state: &AppState) -> Vec<(&'static str, &'static str)> {
     vec![
-        ("j/k", "Move"),
+        ("↑/↓", "Move"),
         ("Tab", "Switch pane"),
         ("Space", "Toggle BIOS"),
         ("d", "Download checked"),

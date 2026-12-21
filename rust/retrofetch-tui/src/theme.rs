@@ -145,45 +145,45 @@ impl Theme {
         Self::for_tier(ColorTier::detect())
     }
 
-    /// Build the exact "Archival Instrument" palette for the given [`ColorTier`].
+    /// Build the Midnight Violet & Mint palette matching Retrofetch's brand identity.
     #[must_use]
     pub const fn for_tier(tier: ColorTier) -> Self {
         match tier {
             ColorTier::TrueColor => Self {
                 tier,
                 bg_canvas: Color::Reset,
-                bg_rail: Color::Rgb(20, 24, 31),
-                bg_selection: Color::Rgb(36, 48, 68),
-                bg_modal: Color::Rgb(24, 29, 38),
-                border_subtle: Color::Rgb(47, 57, 74),
-                border_focus: Color::Rgb(229, 169, 59),
-                fg_primary: Color::Rgb(230, 237, 245),
-                fg_secondary: Color::Rgb(147, 161, 181),
-                fg_muted: Color::Rgb(92, 103, 122),
-                accent_primary: Color::Rgb(229, 169, 59),
-                accent_info: Color::Rgb(79, 168, 232),
-                status_verified: Color::Rgb(76, 195, 138),
-                status_unverified: Color::Rgb(224, 165, 70),
-                status_failed: Color::Rgb(229, 107, 111),
-                status_cancelled: Color::Rgb(139, 148, 166),
+                bg_rail: Color::Rgb(24, 24, 38),
+                bg_selection: Color::Rgb(49, 46, 86),
+                bg_modal: Color::Rgb(30, 30, 46),
+                border_subtle: Color::Rgb(69, 71, 98),
+                border_focus: Color::Rgb(139, 124, 255),
+                fg_primary: Color::Rgb(241, 245, 249),
+                fg_secondary: Color::Rgb(166, 173, 200),
+                fg_muted: Color::Rgb(108, 112, 134),
+                accent_primary: Color::Rgb(155, 140, 255),
+                accent_info: Color::Rgb(56, 189, 248),
+                status_verified: Color::Rgb(34, 217, 135),
+                status_unverified: Color::Rgb(245, 185, 90),
+                status_failed: Color::Rgb(243, 139, 168),
+                status_cancelled: Color::Rgb(147, 153, 178),
             },
             ColorTier::Indexed256 => Self {
                 tier,
                 bg_canvas: Color::Reset,
-                bg_rail: Color::Indexed(234),
-                bg_selection: Color::Indexed(237),
-                bg_modal: Color::Indexed(235),
-                border_subtle: Color::Indexed(238),
-                border_focus: Color::Indexed(179),
-                fg_primary: Color::Indexed(254),
-                fg_secondary: Color::Indexed(247),
-                fg_muted: Color::Indexed(241),
-                accent_primary: Color::Indexed(179),
-                accent_info: Color::Indexed(74),
-                status_verified: Color::Indexed(78),
-                status_unverified: Color::Indexed(179),
-                status_failed: Color::Indexed(167),
-                status_cancelled: Color::Indexed(245),
+                bg_rail: Color::Indexed(235),
+                bg_selection: Color::Indexed(60),
+                bg_modal: Color::Indexed(236),
+                border_subtle: Color::Indexed(240),
+                border_focus: Color::Indexed(99),
+                fg_primary: Color::Indexed(255),
+                fg_secondary: Color::Indexed(146),
+                fg_muted: Color::Indexed(243),
+                accent_primary: Color::Indexed(141),
+                accent_info: Color::Indexed(75),
+                status_verified: Color::Indexed(42),
+                status_unverified: Color::Indexed(215),
+                status_failed: Color::Indexed(211),
+                status_cancelled: Color::Indexed(246),
             },
             ColorTier::Ansi16 => Self {
                 tier,
@@ -192,11 +192,11 @@ impl Theme {
                 bg_selection: Color::DarkGray,
                 bg_modal: Color::Black,
                 border_subtle: Color::DarkGray,
-                border_focus: Color::Yellow,
+                border_focus: Color::LightMagenta,
                 fg_primary: Color::White,
                 fg_secondary: Color::Gray,
                 fg_muted: Color::DarkGray,
-                accent_primary: Color::Yellow,
+                accent_primary: Color::LightMagenta,
                 accent_info: Color::Cyan,
                 status_verified: Color::Green,
                 status_unverified: Color::Yellow,
@@ -224,7 +224,7 @@ impl Theme {
         }
     }
 
-    /// Rounded, amber-accented block for the active focused pane.
+    /// Rounded, violet-accented block for the active focused pane.
     #[must_use]
     pub fn block_focused<'a>(&self, title: impl Into<Line<'a>>) -> Block<'a> {
         let title_style = if self.tier == ColorTier::NoColor {
@@ -246,7 +246,7 @@ impl Theme {
             .title(title.into().style(title_style))
     }
 
-    /// Plain, subtly bordered block for unfocused panes.
+    /// Rounded, subtly bordered block for unfocused panes.
     #[must_use]
     pub fn block_unfocused<'a>(&self, title: impl Into<Line<'a>>) -> Block<'a> {
         let title_style = if self.tier == ColorTier::NoColor {
@@ -261,9 +261,76 @@ impl Theme {
         };
         Block::default()
             .borders(Borders::ALL)
-            .border_type(BorderType::Plain)
+            .border_type(BorderType::Rounded)
             .border_style(border_style)
             .title(title.into().style(title_style))
+    }
+
+    /// Solid violet badge style for the top-left `RETROFETCH` brand mark.
+    #[must_use]
+    pub fn brand_badge(&self) -> Style {
+        match self.tier {
+            ColorTier::NoColor => {
+                Style::default().add_modifier(Modifier::BOLD | Modifier::REVERSED)
+            }
+            ColorTier::Ansi16 => Style::default()
+                .fg(Color::Black)
+                .bg(self.accent_primary)
+                .add_modifier(Modifier::BOLD),
+            _ => Style::default()
+                .fg(Color::Rgb(17, 17, 27))
+                .bg(self.border_focus)
+                .add_modifier(Modifier::BOLD),
+        }
+    }
+
+    /// Tactile primary CTA button style (solid violet fill when focused).
+    #[must_use]
+    pub fn button_primary(&self, focused: bool) -> Style {
+        if self.tier == ColorTier::NoColor {
+            return if focused {
+                Style::default().add_modifier(Modifier::BOLD | Modifier::REVERSED)
+            } else {
+                Style::default().add_modifier(Modifier::BOLD)
+            };
+        }
+        if focused {
+            match self.tier {
+                ColorTier::Ansi16 => Style::default()
+                    .fg(Color::Black)
+                    .bg(self.accent_primary)
+                    .add_modifier(Modifier::BOLD),
+                _ => Style::default()
+                    .fg(Color::Rgb(17, 17, 27))
+                    .bg(self.border_focus)
+                    .add_modifier(Modifier::BOLD),
+            }
+        } else {
+            Style::default()
+                .fg(self.accent_primary)
+                .bg(self.bg_selection)
+                .add_modifier(Modifier::BOLD)
+        }
+    }
+
+    /// Tactile secondary button style (`Browse…`, `Cancel`).
+    #[must_use]
+    pub fn button_secondary(&self, focused: bool) -> Style {
+        if self.tier == ColorTier::NoColor {
+            return if focused {
+                Style::default().add_modifier(Modifier::BOLD | Modifier::REVERSED)
+            } else {
+                Style::default()
+            };
+        }
+        if focused {
+            Style::default()
+                .fg(self.fg_primary)
+                .bg(self.bg_selection)
+                .add_modifier(Modifier::BOLD)
+        } else {
+            Style::default().fg(self.fg_secondary).bg(self.bg_modal)
+        }
     }
 
     /// Elevated rounded block for centered modal overlays.
@@ -332,7 +399,7 @@ impl Theme {
         }
     }
 
-    /// Style for amber-gold accent pills (e.g. `[★ 4 queued]`).
+    /// Style for violet accent pills (e.g. `[★ 4 queued]`).
     #[must_use]
     pub fn pill_accent(&self) -> Style {
         if self.tier == ColorTier::NoColor {
@@ -446,29 +513,29 @@ mod tests {
     fn theme_tokens_match_design_spec() {
         let tc = Theme::for_tier(ColorTier::TrueColor);
         assert_eq!(tc.bg_canvas, Color::Reset);
-        assert_eq!(tc.bg_rail, Color::Rgb(20, 24, 31));
-        assert_eq!(tc.bg_selection, Color::Rgb(36, 48, 68));
-        assert_eq!(tc.bg_modal, Color::Rgb(24, 29, 38));
-        assert_eq!(tc.border_subtle, Color::Rgb(47, 57, 74));
-        assert_eq!(tc.border_focus, Color::Rgb(229, 169, 59));
-        assert_eq!(tc.fg_primary, Color::Rgb(230, 237, 245));
-        assert_eq!(tc.fg_secondary, Color::Rgb(147, 161, 181));
-        assert_eq!(tc.fg_muted, Color::Rgb(92, 103, 122));
-        assert_eq!(tc.accent_primary, Color::Rgb(229, 169, 59));
-        assert_eq!(tc.accent_info, Color::Rgb(79, 168, 232));
-        assert_eq!(tc.status_verified, Color::Rgb(76, 195, 138));
-        assert_eq!(tc.status_unverified, Color::Rgb(224, 165, 70));
-        assert_eq!(tc.status_failed, Color::Rgb(229, 107, 111));
-        assert_eq!(tc.status_cancelled, Color::Rgb(139, 148, 166));
+        assert_eq!(tc.bg_rail, Color::Rgb(24, 24, 38));
+        assert_eq!(tc.bg_selection, Color::Rgb(49, 46, 86));
+        assert_eq!(tc.bg_modal, Color::Rgb(30, 30, 46));
+        assert_eq!(tc.border_subtle, Color::Rgb(69, 71, 98));
+        assert_eq!(tc.border_focus, Color::Rgb(139, 124, 255));
+        assert_eq!(tc.fg_primary, Color::Rgb(241, 245, 249));
+        assert_eq!(tc.fg_secondary, Color::Rgb(166, 173, 200));
+        assert_eq!(tc.fg_muted, Color::Rgb(108, 112, 134));
+        assert_eq!(tc.accent_primary, Color::Rgb(155, 140, 255));
+        assert_eq!(tc.accent_info, Color::Rgb(56, 189, 248));
+        assert_eq!(tc.status_verified, Color::Rgb(34, 217, 135));
+        assert_eq!(tc.status_unverified, Color::Rgb(245, 185, 90));
+        assert_eq!(tc.status_failed, Color::Rgb(243, 139, 168));
+        assert_eq!(tc.status_cancelled, Color::Rgb(147, 153, 178));
 
         let idx = Theme::for_tier(ColorTier::Indexed256);
-        assert_eq!(idx.bg_rail, Color::Indexed(234));
-        assert_eq!(idx.accent_primary, Color::Indexed(179));
-        assert_eq!(idx.status_verified, Color::Indexed(78));
+        assert_eq!(idx.bg_rail, Color::Indexed(235));
+        assert_eq!(idx.accent_primary, Color::Indexed(141));
+        assert_eq!(idx.status_verified, Color::Indexed(42));
 
         let ansi = Theme::for_tier(ColorTier::Ansi16);
         assert_eq!(ansi.bg_modal, Color::Black);
-        assert_eq!(ansi.accent_primary, Color::Yellow);
+        assert_eq!(ansi.accent_primary, Color::LightMagenta);
         assert_eq!(ansi.accent_info, Color::Cyan);
 
         let no_color = Theme::for_tier(ColorTier::NoColor);

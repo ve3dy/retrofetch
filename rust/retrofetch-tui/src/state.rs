@@ -646,6 +646,8 @@ pub struct SetupState {
     pub error: Option<String>,
     pub sync_games_found: usize,
     pub sync_current: Option<String>,
+    pub sync_recent: Vec<(String, usize)>,
+    pub sync_started_tick: u64,
     pub pending_torrent_setup: bool,
 }
 

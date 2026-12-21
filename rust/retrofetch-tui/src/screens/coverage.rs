@@ -22,7 +22,7 @@ pub fn hints(state: &AppState) -> Vec<(&'static str, &'static str)> {
         "Show failed"
     };
     vec![
-        ("j/k", "Move"),
+        ("↑/↓", "Move"),
         ("f", failed_label),
         ("m", "Export MD"),
         ("J", "Export JSON"),

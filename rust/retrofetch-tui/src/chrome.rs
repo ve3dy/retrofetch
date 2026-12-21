@@ -14,6 +14,15 @@ use crate::hit_map::{HitTarget, LayoutHitMap};
 use crate::state::{AppState, ScreenId, Toast};
 use crate::theme::{ColorTier, Theme};
 
+/// Smooth 10-frame braille spinner used for live loading indicators.
+const SPINNER_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+
+/// Return the current animated spinner glyph for `tick_count`.
+#[must_use]
+pub const fn spinner_frame(tick: u64) -> &'static str {
+    SPINNER_FRAMES[(tick as usize) % SPINNER_FRAMES.len()]
+}
+
 /// Terminal width threshold separating wide two-column layouts from compact layouts.
 pub const WIDE_BREAKPOINT: u16 = 100;
 
@@ -135,13 +144,7 @@ pub fn render_top_bar(
         other => other.label().to_string(),
     };
 
-    let brand_style = if theme.tier == ColorTier::NoColor {
-        bar_style.add_modifier(Modifier::BOLD)
-    } else {
-        bar_style
-            .fg(theme.accent_primary)
-            .add_modifier(Modifier::BOLD)
-    };
+    let brand_style = theme.brand_badge();
     let sep_style = if theme.tier == ColorTier::NoColor {
         bar_style
     } else {
@@ -168,6 +171,7 @@ pub fn render_top_bar(
         pills.push((label, theme.pill_info().patch(bar_style), "open_transfers"));
     }
     if state.catalog_sync.active && state.catalog_sync.total > 0 {
+        let spin = spinner_frame(state.tick_count);
         let pill_label = if state.catalog_sync.unloaded_remaining > 0 {
             let loaded_now = state
                 .consoles
@@ -175,10 +179,10 @@ pub fn render_top_bar(
                 .filter(|c| c.catalog_status.has_list())
                 .count();
             let all_n = state.consoles.len().max(state.catalog_sync.total);
-            format!("[↻ Loading lists {loaded_now}/{all_n}]")
+            format!("[{spin} Loading lists {loaded_now}/{all_n}]")
         } else {
             format!(
-                "[↻ Updating lists {}/{}]",
+                "[{spin} Updating lists {}/{}]",
                 state.catalog_sync.done.min(state.catalog_sync.total),
                 state.catalog_sync.total
             )
@@ -202,8 +206,8 @@ pub fn render_top_bar(
         ));
     }
 
-    let left_prefix = " RETROFETCH";
-    let left_sep = " · ";
+    let left_prefix = " RETROFETCH ";
+    let left_sep = "  ";
     let left_min_w = UnicodeWidthStr::width(left_prefix)
         + UnicodeWidthStr::width(left_sep)
         + UnicodeWidthStr::width(breadcrumb.as_str())

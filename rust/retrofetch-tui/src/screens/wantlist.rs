@@ -25,7 +25,7 @@ pub fn hints(state: &AppState) -> Vec<(&'static str, &'static str)> {
         ]
     } else {
         vec![
-            ("j/k", "Move"),
+            ("↑/↓", "Move"),
             ("Space", "Queue"),
             ("a/u", "All/None"),
             ("/", "Filter"),

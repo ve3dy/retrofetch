@@ -695,7 +695,7 @@ fn render_help(
     frame.render_widget(Paragraph::new(lines), chunks[0]);
 
     frame.render_widget(
-        Paragraph::new(" j/k or Wheel: Scroll   Esc / ?: Close")
+        Paragraph::new(" ↑/↓ or Wheel: Scroll   Esc / ?: Close")
             .style(Style::default().fg(state.theme.fg_secondary)),
         chunks[1],
     );

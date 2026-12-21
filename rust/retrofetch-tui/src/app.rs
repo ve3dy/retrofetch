@@ -35,8 +35,8 @@ use crate::state::{SetupFocus, SetupPhase};
 use crate::terminal::TerminalGuard;
 use crate::theme::Theme;
 
-/// Tick interval for throughput sparkline sampling and toast decay (250ms).
-pub const TICK_INTERVAL: Duration = Duration::from_millis(250);
+/// Tick interval for live spinners, progress waves, sparkline sampling, and toast decay (80ms).
+pub const TICK_INTERVAL: Duration = Duration::from_millis(80);
 
 /// Stateful Operate-mode Ratatui TUI controller decoupled from live terminal I/O.
 ///
@@ -195,7 +195,7 @@ impl<B: TuiBackend> RetrofetchTui<B> {
         if let Some(modal) = self.state.modal {
             return match modal {
                 ModalId::DirPicker(_) => vec![
-                    ("j/k", "Move"),
+                    ("↑/↓", "Move"),
                     ("Enter", "Open"),
                     ("s", "Select dir"),
                     ("n", "New folder"),
@@ -217,7 +217,7 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                     ("Esc", "Cancel"),
                 ],
                 ModalId::CancelConfirm => vec![("y", "Cancel transfers"), ("Esc", "Keep running")],
-                ModalId::Help => vec![("j/k", "Scroll"), ("Esc/?", "Close")],
+                ModalId::Help => vec![("↑/↓", "Scroll"), ("Esc/?", "Close")],
                 ModalId::TorrentSetup => {
                     if self.state.torrent_setup.installing {
                         vec![("Ctrl+C", "Quit")]
@@ -1847,6 +1847,16 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                         .sync_games_found
                         .saturating_add(title_count);
                     self.state.setup.sync_current = Some(console.clone());
+                    if title_count > 0 {
+                        self.state
+                            .setup
+                            .sync_recent
+                            .push((console.clone(), title_count));
+                        if self.state.setup.sync_recent.len() > 4 {
+                            let excess = self.state.setup.sync_recent.len() - 4;
+                            self.state.setup.sync_recent.drain(0..excess);
+                        }
+                    }
                 }
                 self.state.update_console_catalog_status(
                     &console,
@@ -2167,6 +2177,8 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                     self.state.setup.phase = SetupPhase::Syncing;
                     self.state.setup.sync_games_found = 0;
                     self.state.setup.sync_current = None;
+                    self.state.setup.sync_recent.clear();
+                    self.state.setup.sync_started_tick = self.state.tick_count;
                     self.start_catalog_sync(false);
                 } else {
                     self.finish_setup_to_home(Some(
@@ -3609,6 +3621,80 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn first_run_setup_renders_full_copy_and_live_animated_preload() {
+        let backend = Arc::new(MockBackend {
+            needs_setup: true,
+            ..MockBackend::default()
+        });
+        let mut app = RetrofetchTui::with_theme(backend, Theme::for_tier(ColorTier::TrueColor));
+        app.state.push_cmd(BackendCmd::LoadInitial);
+        app.flush_pending_cmds().await;
+
+        let mut terminal = Terminal::new(TestBackend::new(120, 32)).expect("test terminal");
+        terminal
+            .draw(|f| app.render_frame(f))
+            .expect("render welcome setup");
+        let dump = |term: &Terminal<TestBackend>| -> String {
+            let buf = term.backend().buffer();
+            let mut s = String::new();
+            for y in 0..32u16 {
+                for x in 0..120u16 {
+                    s.push_str(buf[(x, y)].symbol());
+                }
+                s.push('\n');
+            }
+            s
+        };
+        let welcome = dump(&terminal);
+        assert!(welcome.contains("Welcome to Retrofetch"));
+        assert!(welcome.contains("Choose where Retrofetch stores your games and BIOS."));
+        assert!(welcome.contains("Everything else uses smart defaults (editable in Settings)."));
+        assert!(welcome.contains("Save & Continue"));
+        assert!(welcome.contains("Browse…"));
+        assert!(!welcome.contains("j/k"));
+
+        // Switch to Syncing phase at done=0: indeterminate wave animates between ticks.
+        app.state.setup.phase = SetupPhase::Syncing;
+        app.state.catalog_sync.active = true;
+        app.state.catalog_sync.total = 93;
+        app.state.catalog_sync.done = 0;
+        terminal
+            .draw(|f| app.render_frame(f))
+            .expect("render sync frame 0");
+        let sync_t0 = dump(&terminal);
+        assert!(sync_t0.contains("Runs once. Future launches open instantly and sync silently."));
+        assert!(sync_t0.contains("Skip & Open Now"));
+
+        for _ in 0..4 {
+            app.tick();
+        }
+        terminal
+            .draw(|f| app.render_frame(f))
+            .expect("render sync frame 4");
+        let sync_t4 = dump(&terminal);
+        assert_ne!(
+            sync_t0, sync_t4,
+            "indeterminate preload progress bar and spinner must animate across ticks"
+        );
+
+        // Live console feed shows synced consoles as they arrive.
+        app.handle_backend_event(BackendEvent::ConsoleCatalogSynced {
+            console: "snes".to_string(),
+            title_count: 751,
+            cache_age: Some("just now".to_string()),
+            was_cached: false,
+            done: 1,
+            total: 93,
+        });
+        terminal
+            .draw(|f| app.render_frame(f))
+            .expect("render sync with live feed");
+        let sync_live = dump(&terminal);
+        assert!(sync_live.contains("✓ snes"));
+        assert!(sync_live.contains("751 games"));
+    }
+
+    #[tokio::test]
     async fn non_press_key_events_are_ignored() {
         let backend = Arc::new(MockBackend::default());
         let mut app = RetrofetchTui::with_theme(backend, Theme::default());
@@ -3884,8 +3970,8 @@ mod tests {
             "missing Pending chip while syncing:\n{rendered}"
         );
         assert!(
-            rendered.contains("loading…"),
-            "unloaded row should show loading… while syncing:\n{rendered}"
+            rendered.contains("loading"),
+            "unloaded row should show animated loading indicator while syncing:\n{rendered}"
         );
 
         // Simulate ps2 finishing background sync -> upgrades to HasList immediately.

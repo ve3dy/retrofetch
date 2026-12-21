@@ -9,7 +9,7 @@ use ratatui::widgets::Paragraph;
 use retrofetch_core::config::{class_full_label, class_short_label, class_size_hint};
 
 use crate::backend::CatalogStatus;
-use crate::chrome::{clamp_scroll, is_wide};
+use crate::chrome::{clamp_scroll, is_wide, spinner_frame};
 use crate::format::truncate_cells;
 use crate::hit_map::{HitTarget, LayoutHitMap, PaneId, ScrollAreaId};
 use crate::state::{AppState, ClassFilter, HomePane, ListFilter};
@@ -25,7 +25,7 @@ pub fn hints(state: &AppState) -> Vec<(&'static str, &'static str)> {
         ]
     } else {
         vec![
-            ("j/k", "Move"),
+            ("↑/↓", "Move"),
             ("Tab", "Pane"),
             ("Enter", "Open"),
             ("c", "Type"),
@@ -213,7 +213,11 @@ fn render_console_rail(
                 if console.local_count > 0 {
                     format!("{}/{}", console.verified_count, console.target_count)
                 } else if show_games_word {
-                    format!("{} games", console.target_count)
+                    if console.target_count == 1 {
+                        "1 game".to_string()
+                    } else {
+                        format!("{} games", console.target_count)
+                    }
                 } else {
                     format!("{}", console.target_count)
                 }
@@ -221,7 +225,7 @@ fn render_console_rail(
             CatalogStatus::NotFetched
                 if state.catalog_sync.active && state.catalog_sync.unloaded_remaining > 0 =>
             {
-                "loading…".to_string()
+                format!("{} loading", spinner_frame(state.tick_count))
             }
             CatalogStatus::NotFetched => "online".to_string(),
             CatalogStatus::Empty => "no list".to_string(),
@@ -244,7 +248,7 @@ fn render_console_rail(
             + unicode_width::UnicodeWidthStr::width(queued_tag.as_str())
             + 1;
         let name_budget = width.saturating_sub(4 + suffix_w);
-        let label = format!("{} — {}", console.shortname, console.display_name);
+        let label = format!("{} · {}", console.shortname, console.display_name);
         let truncated_label = truncate_cells(&label, name_budget);
         let label_w = unicode_width::UnicodeWidthStr::width(truncated_label.as_str());
         let pad = name_budget.saturating_sub(label_w);
@@ -603,7 +607,13 @@ fn render_preview_pane(
             .map(|c| c.display_name.as_str())
             .unwrap_or("console");
         lines.push(Line::from(Span::styled(
-            truncate_cells(&format!(" ↻ Loading game list for {name}…"), w),
+            truncate_cells(
+                &format!(
+                    " {} Loading game list for {name}…",
+                    spinner_frame(state.tick_count)
+                ),
+                w,
+            ),
             Style::default().fg(state.theme.accent_info),
         )));
         if let Some(c) = &selected_console

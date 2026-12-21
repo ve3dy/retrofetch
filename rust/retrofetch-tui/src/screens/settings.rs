@@ -126,7 +126,7 @@ pub fn hints(state: &AppState) -> Vec<(&'static str, &'static str)> {
         vec![("Enter", "Apply"), ("Esc", "Cancel edit")]
     } else {
         vec![
-            ("j/k", "Field"),
+            ("↑/↓", "Field"),
             ("Enter/Space", "Edit/Toggle"),
             ("o", "Browse dir"),
             ("Ctrl+S", "Save"),

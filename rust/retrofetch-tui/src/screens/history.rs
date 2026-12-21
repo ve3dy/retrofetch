@@ -18,7 +18,7 @@ pub fn hints(state: &AppState) -> Vec<(&'static str, &'static str)> {
         vec![("Enter/Esc", "Done filter"), ("Ctrl+U", "Clear")]
     } else {
         vec![
-            ("j/k", "Move"),
+            ("↑/↓", "Move"),
             ("/", "Filter"),
             ("f", "Status chip"),
             ("v", "Verify console"),

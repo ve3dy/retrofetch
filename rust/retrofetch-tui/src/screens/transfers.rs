@@ -24,7 +24,7 @@ pub fn hints(state: &AppState) -> Vec<(&'static str, &'static str)> {
         ("p", pause_label),
         ("x", "Cancel"),
         ("Tab", "Switch pane"),
-        ("j/k", "Scroll"),
+        ("↑/↓", "Scroll"),
         ("Esc", "Back"),
         ("?", "Help"),
     ]
