@@ -152,10 +152,6 @@
     "verify-unknown-console": {
       "digest": "87971bbdc46472c432b5c79ef27f2726762b49c93e8e081f8d0a791fc2ca737c",
       "wild": []
-    },
-    "version": {
-      "digest": "4e5a0381a01b0605c1d18465a2c61e5138aea529f6151ca3dd8309bb7c2afe91",
-      "wild": []
     }
   }
 }

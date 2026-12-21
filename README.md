@@ -1,8 +1,18 @@
 <h1 align="center">
-  <img src="docs/assets/readme-banner.png" alt="Retrofetch — Build your retro vault from the terminal" width="100%">
+  <img src="docs/assets/readme-banner.png" alt="Retrofetch: Build your retro vault from the terminal" width="100%">
 </h1>
 
 <p align="center">
+  <a href="https://github.com/ve3dy/retrofetch/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ve3dy/retrofetch/ci.yml?branch=master&style=flat-square&label=CI&color=22D987" alt="CI status"></a>
+  <a href="https://github.com/ve3dy/retrofetch/releases/latest"><img src="https://img.shields.io/github/v/release/ve3dy/retrofetch?style=flat-square&label=Release&color=4C35F0" alt="Latest release"></a>
+  <a href="https://github.com/ve3dy/retrofetch"><img src="https://img.shields.io/github/languages/top/ve3dy/retrofetch?style=flat-square&color=1C1933" alt="Top language"></a>
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-1C1933?style=flat-square" alt="Platforms">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/ve3dy/retrofetch?style=flat-square&color=4C35F0" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="#preview">Preview</a>
+  &nbsp;&middot;&nbsp;
   <a href="#quick-start"><b>Quick start</b></a>
   &nbsp;&middot;&nbsp;
   <a href="#features">Features</a>
@@ -20,9 +30,28 @@
   Browse, queue, download, verify, and organize retro game libraries across 93 consoles from one fast native terminal app.
 </p>
 
+## Preview
+
+<p align="center">
+  <img src="docs/assets/tui-home.png" alt="Retrofetch TUI console browser and live preview pane" width="100%">
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/tui-browser.png" alt="Retrofetch SNES catalog browser with queued titles" width="100%"><br>
+      <sub><b>Catalog browser</b>: fuzzy filter, sort, and queue titles with <code>Space</code></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/tui-search.png" alt="Retrofetch Ctrl+K omni-search across consoles" width="100%"><br>
+      <sub><b>Omni-search (<code>Ctrl+K</code>)</b>: search across every loaded console at once</sub>
+    </td>
+  </tr>
+</table>
+
 ## Quick start
 
-Build the native Rust binary (with full Chrome TLS impersonation enabled) and launch the interactive TUI:
+Download a prebuilt binary from [GitHub Releases](https://github.com/ve3dy/retrofetch/releases/latest), or build from source with Chrome TLS impersonation enabled:
 
 ```bash
 git clone https://github.com/ve3dy/retrofetch.git
@@ -42,8 +71,7 @@ cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch --feature
 - **Always-fresh catalogs (Stale-While-Revalidate)**: Cached game lists render immediately on launch while unloaded consoles and caches older than 10 minutes refresh quietly in the background (with per-host rate limiting, circuit breaking, and transient-error preservation).
 - **Ordered multi-provider fallback**: Routes Cartridge, Disc, and Modern tiers across configured HTTP archives, mirrors, and optional local qBittorrent torrent transfers.
 - **Safe, resumable transfers**: HTTP downloads write to `.part` files with validated `Range` (`206 Partial Content`) resume and atomic finalization. Local files are never clobbered.
-- **Honest DAT verification**: Verifies ROMs by CRC32, SHA-1, and MD5 against No-Intro and Redump XML DATs. Missing or unusable DATs are marked **Unverified**—never reported as verified. Archives are kept by default; extraction and BIOS downloads are explicit opt-ins.
-- **Android handheld workflow**: Inspect connected devices via ADB, audit installed libraries, and transfer missing ROMs additively with SHA-256 verification ([guide](docs/handheld-setup.md)).
+- **Honest DAT verification**: Verifies ROMs by CRC32, SHA-1, and MD5 against No-Intro and Redump XML DATs. Missing or unusable DATs are marked **Unverified**, never reported as verified. Archives are kept by default; extraction and BIOS downloads are explicit opt-ins.
 
 ## Keyboard shortcuts
 
@@ -74,7 +102,6 @@ retrofetch bios psx                              # Opt-in BIOS download into BIO
 retrofetch verify --all                          # Rescan local ROMs against DAT files
 retrofetch report --format markdown              # Export library coverage report
 retrofetch setup                                 # Inspect / install optional dependencies
-retrofetch handheld inspect                      # Inspect connected Android handheld via ADB
 ```
 
 ## Configuration
@@ -103,7 +130,7 @@ cargo test --manifest-path rust/Cargo.toml --workspace -q
 ```
 
 <details>
-<summary>Legacy Python reference implementation (Python 3.10–3.13)</summary>
+<summary>Legacy Python reference implementation (Python 3.10 to 3.13)</summary>
 
 The repository also retains the original Python CLI/TUI reference under `retrofetch/`:
 
@@ -126,3 +153,9 @@ Retrofetch prepares and verifies your library; it is not an emulator. Games and 
 ## License
 
 [MIT](LICENSE) &copy; 2026 Ve3dy
+
+---
+
+<p align="center">
+  <sub>Setting up an Android retro handheld? See the optional <a href="docs/handheld-setup.md">Android handheld setup guide</a>.</sub>
+</p>

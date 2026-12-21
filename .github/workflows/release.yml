@@ -9,140 +9,126 @@ on:
 permissions:
   contents: write
 
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
   verify:
-    runs-on: ubuntu-22.04
+    name: Verify workspace & tag
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v6
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          python-version: "3.12"
-          cache: pip
+          components: rustfmt, clippy
 
-      - name: Create test environment
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "rust -> target"
+
+      - name: Format, clippy & tests
         run: |
-          python -m venv .venv
-          .venv/bin/python -m pip install -e . pytest ruff==0.16.6 pyright
+          cargo fmt --manifest-path rust/Cargo.toml --all -- --check
+          cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings
+          cargo test --manifest-path rust/Cargo.toml --workspace -q
 
-      - name: Verify source
-        run: |
-          .venv/bin/python -m pytest -q
-          .venv/bin/python -m ruff check .
-          .venv/bin/pyright
-
-      - name: Verify release tag
+      - name: Verify release tag matches Cargo.toml
         if: startsWith(github.ref, 'refs/tags/')
         run: |
-          version=$(.venv/bin/python -c "from retrofetch import __version__; print(__version__)")
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' rust/Cargo.toml | head -n 1)
           test "$GITHUB_REF_NAME" = "v$version" || {
-            echo "Release tag $GITHUB_REF_NAME does not match Retrofetch v$version."
+            echo "Release tag $GITHUB_REF_NAME does not match Cargo.toml v$version."
             exit 1
           }
 
-  build-windows:
-    needs: verify
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Create build environment
-        shell: pwsh
-        run: |
-          python -m venv .venv
-          .\.venv\Scripts\python.exe -m pip install -e ".[build]"
-
-      - name: Install Inno Setup
-        shell: pwsh
-        run: choco install innosetup --yes --no-progress
-
-      - name: Build portable EXE and installer
-        shell: pwsh
-        run: .\packaging\build_windows.ps1 -SkipDependencyInstall
-
-      - name: Upload Windows files
-        uses: actions/upload-artifact@v4
-        with:
-          name: Retrofetch-Windows
-          path: |
-            dist/Retrofetch.exe
-            dist/RetrofetchSetup.exe
-          if-no-files-found: error
-
-  build-posix:
+  build:
+    name: Build (${{ matrix.target_label }})
     needs: verify
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: ubuntu-22.04
-            asset: Retrofetch-linux-x86_64.tar.gz
-            launcher: run-retrofetch.sh
           - runner: macos-14
-            asset: Retrofetch-macos-arm64.tar.gz
-            launcher: Retrofetch.command
-          - runner: macos-15-intel
-            asset: Retrofetch-macos-x86_64.tar.gz
-            launcher: Retrofetch.command
+            target_label: macos-arm64
+            ext: tar.gz
+            bin_name: retrofetch
+          - runner: ubuntu-latest
+            target_label: linux-x86_64
+            ext: tar.gz
+            bin_name: retrofetch
+          - runner: windows-latest
+            target_label: windows-x86_64
+            ext: zip
+            bin_name: retrofetch.exe
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v6
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
         with:
-          python-version: "3.12"
-          cache: pip
+          workspaces: "rust -> target"
 
-      - name: Create build environment
+      - name: Build release binary
+        run: cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch
+
+      - name: Package archive (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
         run: |
-          python -m venv .venv
-          .venv/bin/python -m pip install -e ".[build]"
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' rust/Cargo.toml | head -n 1)
+          stage="retrofetch-v${version}-${{ matrix.target_label }}"
+          mkdir -p "$stage"
+          cp "rust/target/release/${{ matrix.bin_name }}" "$stage/"
+          cp consoles.yml config.yml.example overrides.yml.example .env.example LICENSE README.md "$stage/"
+          cp -R dats "$stage/dats"
+          chmod +x "$stage/${{ matrix.bin_name }}"
+          "$stage/${{ matrix.bin_name }}" --version
+          tar -czf "${stage}.tar.gz" "$stage"
 
-      - name: Build portable app
+      - name: Package archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          .venv/bin/python -m PyInstaller --clean --noconfirm packaging/retrofetch.spec
-          ./dist/Retrofetch --version
-          mkdir package
-          cp dist/Retrofetch package/Retrofetch
-          cp packaging/run_retrofetch.sh "package/${{ matrix.launcher }}"
-          chmod +x package/Retrofetch "package/${{ matrix.launcher }}"
-          tar -czf "${{ matrix.asset }}" -C package .
+          $version = (Select-String -Path rust/Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          $stage = "retrofetch-v$version-${{ matrix.target_label }}"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "rust/target/release/${{ matrix.bin_name }}" "$stage/"
+          Copy-Item consoles.yml, config.yml.example, overrides.yml.example, .env.example, LICENSE, README.md "$stage/"
+          Copy-Item -Recurse dats "$stage/dats"
+          & ".\$stage\${{ matrix.bin_name }}" --version
+          Compress-Archive -Path $stage -DestinationPath "$stage.zip" -Force
 
-      - name: Upload portable app
+      - name: Upload release archive
         uses: actions/upload-artifact@v4
         with:
-          name: Retrofetch-${{ matrix.runner }}
-          path: ${{ matrix.asset }}
+          name: retrofetch-${{ matrix.target_label }}
+          path: retrofetch-v*-${{ matrix.target_label }}.${{ matrix.ext }}
           if-no-files-found: error
 
   release:
+    name: Publish GitHub Release
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [build-windows, build-posix]
-    runs-on: ubuntu-22.04
+    needs: [build]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: Retrofetch-*
+          pattern: retrofetch-*
           path: release
           merge-multiple: true
 
-      - name: Publish release files
+      - name: Generate SHA256SUMS & upload
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mapfile -t files < <(find release -maxdepth 1 -type f -print | sort)
-          test ${#files[@]} -eq 5 || {
-            printf 'Expected 5 release files, found %s\n' "${#files[@]}"
-            printf '%s\n' "${files[@]}"
-            exit 1
-          }
+          cd release
+          sha256sum retrofetch-* > SHA256SUMS.txt
+          files=(retrofetch-* SHA256SUMS.txt)
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$GITHUB_REF_NAME" "${files[@]}" --generate-notes --repo "$GITHUB_REPOSITORY"
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" --title "Retrofetch $GITHUB_REF_NAME" --generate-notes --repo "$GITHUB_REPOSITORY"
           fi
