@@ -9,6 +9,7 @@ use clap::{Args, Parser, Subcommand};
 #[command(
     name = "retrofetch",
     about = "Retro game catalog, downloader, verifier, and interactive TUI",
+    after_help = "Run `retrofetch` with no subcommand in an interactive terminal to launch the TUI.",
     disable_version_flag = true,
     subcommand_required = false
 )]
@@ -201,7 +202,7 @@ pub struct ReportArgs {
     pub console: Option<String>,
 }
 
-#[derive(Debug, Args)]
+#[derive(Debug, Default, Args)]
 pub struct TuiArgs {
     /// Path to config.yml
     #[arg(long = "config")]

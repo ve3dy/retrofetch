@@ -7,11 +7,12 @@ pub mod table;
 pub mod tui_backend;
 
 use std::ffi::OsString;
+use std::io::IsTerminal;
 use std::process::ExitCode;
 
 use clap::{CommandFactory, Parser};
 
-use crate::cli::{Cli, Command};
+use crate::cli::{Cli, Command, TuiArgs};
 
 /// Install the default `rustls` ring crypto provider once per process.
 pub fn ensure_crypto_provider() {
@@ -41,6 +42,9 @@ where
     }
 
     let Some(cmd) = parsed.command else {
+        if std::io::stdout().is_terminal() {
+            return run_async(commands::run_tui_cmd(TuiArgs::default()));
+        }
         let mut cmd = Cli::command();
         let _ = cmd.print_help();
         println!();

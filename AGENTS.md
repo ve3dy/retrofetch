@@ -53,7 +53,7 @@ cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch --feature
 
 - `consoles.yml`: Console metadata (93 fetchable consoles across Cartridge/Disc/Modern tiers) and provider mappings.
 - `config.yml.example`, `overrides.yml.example`, `.env.example`, `dats/`: Distributable configuration templates and DAT verification files.
-- `install.sh`, `install.ps1`: Checksum-verified one-line installers for macOS, Linux, and Windows.
+- `install.sh`, `install.ps1`, `uninstall.sh`, `uninstall.ps1`: Checksum-verified one-line installers and uninstallers for macOS, Linux, and Windows.
 - `docs/`: README/social assets (`docs/assets/`) and optional Android handheld guide (`docs/handheld-setup.md`).
 
 ## Preserve these contracts

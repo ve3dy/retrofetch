@@ -65,14 +65,27 @@ curl -fsSL https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.sh 
 irm https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.ps1 | iex
 ```
 
+### Uninstall
+
+Removes the installed binary and bundled assets while leaving your ROMs, BIOS, and config files untouched.
+
+**macOS & Linux**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ve3dy/retrofetch/master/uninstall.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/ve3dy/retrofetch/master/uninstall.ps1 | iex
+```
+
 <details>
-<summary>Installer options, manual downloads, and uninstall</summary>
+<summary>Installer options and manual downloads</summary>
 
 - **Pin a version**: set `RETROFETCH_VERSION=v0.2.0` before running either installer.
 - **Custom location**: set `RETROFETCH_HOME` / `RETROFETCH_BIN_DIR` (macOS/Linux) or `RETROFETCH_INSTALL_DIR` (Windows).
-- **Uninstall**:
-  - macOS & Linux: `curl -fsSL https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.sh | sh -s -- --uninstall`
-  - Windows: `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.ps1))) -Uninstall`
 - **Manual archives**: grab the `.tar.gz` or `.zip` directly from [GitHub Releases](https://github.com/ve3dy/retrofetch/releases/latest) (verified against `SHA256SUMS.txt`).
 
 </details>
