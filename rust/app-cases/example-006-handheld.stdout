@@ -1,3 +1,0 @@
-{
-  "error": "Device 'SERIAL' must appear exactly once as authorized 'device' in adb devices."
-}

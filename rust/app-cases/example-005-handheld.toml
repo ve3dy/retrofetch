@@ -1,4 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["handheld", "audit", "./prepared-ROMs"]
-status.code = 2
-fs.sandbox = true

@@ -1,31 +1,17 @@
-.venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.cache/
-*.log
-dist/
-build/
-.env
+# Local user data and runtime files
 ROMs/
-coverage.md
-.sisyphus/evidence/
-.sisyphus/boulder.json
-.sisyphus/notepads/
-.serena/
-.ruff_cache/
-.omo/
-.omx/
-.playwright-mcp/
+BIOS/
+cache/
+.cache/
+.env
 config.yml
 overrides.yml
-
-# Bundled data not tracked
-BIOS/
+coverage.md
+*.log
 tmp/
-cache/
 
-# Rust build artifacts & test recordings
+# Build artifacts
+dist/
+build/
 rust/target/
 rust/**/target/
-rust/.app-record/

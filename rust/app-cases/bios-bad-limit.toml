@@ -1,5 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["bios", "--console", "psx", "--limit", "0", "--config", "sandbox/config.yml"]
-status.code = 2
-fs.sandbox = true
-fs.base = "bios-bad-limit.in"

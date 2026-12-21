@@ -2,7 +2,7 @@
 
 ## Project
 
-Retrofetch is a keyboard-first retro game catalog, downloader, verifier, and interactive TUI. The primary implementation is a **native Rust workspace** (`rust/`, Edition 2024, `rustc >= 1.93`) built on `clap`, `ratatui` + `crossterm`, `tokio`, `reqwest`/`wreq`, and `yaml-edit`. The repository also retains the original **Python reference implementation** (`retrofetch/`, Python `>=3.10,<3.14`) and shared runtime metadata (`consoles.yml`, `dats/`, config templates).
+Retrofetch is a keyboard-first retro game catalog, downloader, verifier, and interactive TUI implemented as a **native Rust workspace** (`rust/`, Edition 2024, `rustc >= 1.93`) built on `clap`, `ratatui` + `crossterm`, `tokio`, `reqwest`/`wreq`, and `yaml-edit`, alongside runtime metadata (`consoles.yml`, `dats/`, config templates) and installer scripts (`install.sh`, `install.ps1`).
 
 Retrofetch supports macOS, Linux, and Windows (local terminals and headless SSH/tmux). Games and firmware are never bundled; respect provider terms and only use authorized test content.
 
@@ -20,8 +20,6 @@ The maintainer has explicitly stated that **most archive sources they provide ar
 ## Development commands
 
 Run from the repository root.
-
-### Rust workspace (primary)
 
 ```sh
 # Format, lint, and test (default + Chrome TLS impersonation feature)
@@ -42,26 +40,6 @@ cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch --feature
 ./rust/target/release/retrofetch tui
 ```
 
-When `rust-anything` is installed and CLI parity cases exist under `rust/app-cases/`, verify CLI contract compatibility with:
-
-```sh
-rust-anything app replay . --build rust/target/release/retrofetch
-```
-
-### Python reference implementation (only when touching `retrofetch/` or Python packaging)
-
-```sh
-python -m venv .venv
-. .venv/bin/activate   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -e . pytest ruff==0.16.6 pyright
-
-python -m pytest -q
-python -m ruff check .
-pyright
-```
-
-`./launch.sh` creates a missing Python environment, installs the package, and launches the legacy Python TUI against local config; it is not a side-effect-free smoke test.
-
 ## Code map
 
 ### Rust workspace (`rust/`)
@@ -70,16 +48,13 @@ pyright
 - `rust/retrofetch-sources/`: Async networking, providers, and transfers — HTTP client + rate limiter + circuit breaker (`http.rs`), resumable `.part` downloader (`downloader.rs`), torrent bencode + qBittorrent loopback client + staging/finalization (`bencode.rs`, `qbittorrent.rs`, `torrent.rs`), transfer orchestration & ordered fallback (`orchestrator.rs`, `dispatcher.rs`, `transfer.rs`), provider registry & wantlist fetcher (`registry.rs`, `wantlist_fetcher.rs`, `host_resolvers.rs`, `adapters/`), optional dependency installer (`deps.rs`), Android ADB handheld audit/transfer (`handheld.rs`).
 - `rust/retrofetch-tui/`: Pure `ratatui` + `crossterm` TUI — event loop & state machine (`app.rs`, `state.rs`, `backend.rs`), adaptive TrueColor/256/16 theme (`theme.rs`), shared 3-band chrome (`chrome.rs`), fuzzy matching & mouse hit-testing (`fuzzy.rs`, `hit_map.rs`, `format.rs`), terminal-native directory picker (`dir_picker.rs`), modals (`modals.rs`), RAII terminal guard (`terminal.rs`), and screens (`screens/home.rs`, `wantlist.rs`, `transfers.rs`, `bios.rs`, `history.rs`, `coverage.rs`, `settings.rs`, `setup.rs`).
 - `rust/app/`: Binary crate (`retrofetch`) — `clap` CLI definitions & subcommand dispatch (`cli.rs`, `commands.rs`, `display.rs`, `table.rs`), and live async `TuiBackend` bridging UI events to `retrofetch-sources` (`tui_backend.rs`).
-- `rust/app-cases/`, `rust/fixtures/`, `rust/DECISIONS.md`, `rust/MAP.md`, `rust/GLOSSARY.md`: CLI replay suite and architecture notes.
 
-### Shared assets, docs, and Python reference
+### Assets, installers, and docs
 
-- `consoles.yml`: Shared console metadata (93 fetchable consoles across Cartridge/Disc/Modern tiers) and provider mappings.
+- `consoles.yml`: Console metadata (93 fetchable consoles across Cartridge/Disc/Modern tiers) and provider mappings.
 - `config.yml.example`, `overrides.yml.example`, `.env.example`, `dats/`: Distributable configuration templates and DAT verification files.
-- `PRODUCT.md`, `DESIGN.md`: Product specification and TUI visual design system ("Archival Instrument").
-- `docs/`: Brand assets (`docs/assets/retrofetch-icon.svg`, `retrofetch-logo.png`, `readme-banner.png`) and guides (`docs/handheld-setup.md`).
-- `packaging/`: Cross-platform packaging scripts and Windows icon (`packaging/retrofetch.ico`).
-- `retrofetch/`, `tests/`: Legacy Python reference implementation and pytest suite.
+- `install.sh`, `install.ps1`: Checksum-verified one-line installers for macOS, Linux, and Windows.
+- `docs/`: README/social assets (`docs/assets/`) and optional Android handheld guide (`docs/handheld-setup.md`).
 
 ## Preserve these contracts
 
@@ -95,7 +70,7 @@ pyright
 
 ## Working and verification rules
 
-- Run focused checks while iterating, then run full release gates (`cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` for both default and `impersonate` features) after the final edit on Rust changes. Run `pytest` / `ruff` / `pyright` when modifying Python code.
+- Run focused checks while iterating, then run full release gates (`cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` for both default and `impersonate` features) after the final edit on Rust changes.
 - Keep tests deterministic and isolated using temporary directories, fake backends, and local mock HTTP servers. Never verify against the user's real `ROMs/` or `BIOS/` directories.
 - For TUI changes, exercise the actual rendered TUI inside a PTY (with disposable config/cache and `RETROFETCH_NO_AUTO_SYNC=1` for deterministic offline snapshots) in addition to unit tests.
 - Live network/provider/qBittorrent E2E suites remain opt-in (`RETROFETCH_LIVE_MINERVA_AUDIT=1`, `RETROFETCH_RUN_QB_E2E=1`); do not run them without explicit permission.
@@ -103,4 +78,4 @@ pyright
 
 ## Local data is not disposable
 
-Do not bulk-read, modify, delete, or commit `ROMs/`, `BIOS/`, `.multidisc-staging/`, `.cache/`, `cache/`, `.env`, local `config.yml`/`overrides.yml`, download state, partial downloads, logs, `coverage.md`, `rust/target/`, or `rust/.app-record/` unless explicitly required. Use temporary directories for tests. Never include ROM/BIOS payloads or secrets in fixtures, reports, commits, or releases.
+Do not bulk-read, modify, delete, or commit `ROMs/`, `BIOS/`, `.multidisc-staging/`, `.cache/`, `cache/`, `.env`, local `config.yml`/`overrides.yml`, download state, partial downloads, logs, `coverage.md`, or `rust/target/` unless explicitly required. Use temporary directories for tests. Never include ROM/BIOS payloads or secrets in fixtures, reports, commits, or releases.

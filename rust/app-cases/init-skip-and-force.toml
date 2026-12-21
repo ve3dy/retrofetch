@@ -1,5 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["init", "--dir", "init_out", "--force"]
-status.code = 0
-fs.sandbox = true
-fs.base = "init-skip-and-force.in"

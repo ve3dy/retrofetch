@@ -2762,16 +2762,12 @@ dependencies = [
  "retrofetch-core",
  "retrofetch-sources",
  "retrofetch-tui",
- "rustls",
- "serde",
  "serde_json",
  "tempfile",
  "tokio",
  "tokio-util",
- "tracing",
  "tracing-subscriber",
  "unicode-width",
- "url",
 ]
 
 [[package]]
@@ -2797,13 +2793,11 @@ dependencies = [
  "serde_json",
  "sevenz-rust2",
  "sha1",
- "sha2 0.11.3",
  "tar",
  "tempfile",
  "thiserror 2.0.21",
  "tokio",
  "tracing",
- "unicode-width",
  "yaml-edit",
  "zip",
 ]
@@ -2850,7 +2844,6 @@ dependencies = [
  "ratatui",
  "retrofetch-core",
  "tokio",
- "tracing",
  "tui-input",
  "unicode-segmentation",
  "unicode-width",

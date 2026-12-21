@@ -1,5 +1,0 @@
-Usage: retrofetch bios [OPTIONS]
-Try 'retrofetch bios --help' for help.
-╭─ Error ──────────────────────────────────────────────────────────────────────╮
-│ Invalid value for '--limit': Input should be greater than or equal to 1      │
-╰──────────────────────────────────────────────────────────────────────────────╯

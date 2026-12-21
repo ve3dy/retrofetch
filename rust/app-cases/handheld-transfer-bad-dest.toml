@@ -1,5 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["handheld", "transfer", "lib", "--destination", "/etc/passwd", "--serial", "FAKE123", "--headroom-gib", "5.0"]
-status.code = 2
-fs.sandbox = true
-fs.base = "handheld-transfer-bad-dest.in"

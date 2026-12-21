@@ -1,5 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["download", "--console", "nes", "--limit", "1", "--dry-run", "--verbose", "--extract", "--report", "--no-refresh", "--config", "sandbox/config.yml"]
-status.code = 0
-fs.sandbox = true
-fs.base = "download-dry-run-flags.in"

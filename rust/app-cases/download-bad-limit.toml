@@ -1,5 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["download", "--console", "nes", "--limit", "0", "--config", "sandbox/config.yml"]
-status.code = 2
-fs.sandbox = true
-fs.base = "download-bad-limit.in"

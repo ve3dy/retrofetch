@@ -1,4 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["download", "--console", "psx", "--limit", "20", "--config", "config.yml"]
-status.code = 2
-fs.sandbox = true

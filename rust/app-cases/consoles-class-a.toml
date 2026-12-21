@@ -1,4 +1,0 @@
-bin.name = "retrofetch-cli"
-args = ["consoles", "--class", "A"]
-status.code = 0
-fs.sandbox = true

@@ -7,7 +7,7 @@
   <a href="https://github.com/ve3dy/retrofetch/releases/latest"><img src="https://img.shields.io/github/v/release/ve3dy/retrofetch?style=flat-square&label=Release&color=4C35F0" alt="Latest release"></a>
   <a href="https://github.com/ve3dy/retrofetch"><img src="https://img.shields.io/github/languages/top/ve3dy/retrofetch?style=flat-square&color=1C1933" alt="Top language"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-1C1933?style=flat-square" alt="Platforms">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ve3dy/retrofetch?style=flat-square&color=4C35F0" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-4C35F0?style=flat-square" alt="License: MITNC-1.0"></a>
 </p>
 
 <p align="center">
@@ -154,21 +154,6 @@ cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D war
 cargo test --manifest-path rust/Cargo.toml --workspace -q
 ```
 
-<details>
-<summary>Legacy Python reference implementation (Python 3.10 to 3.13)</summary>
-
-The repository also retains the original Python CLI/TUI reference under `retrofetch/`:
-
-```bash
-python -m venv .venv
-. .venv/bin/activate   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -e . pytest ruff==0.16.6 pyright
-python -m retrofetch --help
-python -m pytest -q && python -m ruff check . && pyright
-```
-
-</details>
-
 ## Repositories & legal notice
 
 Retrofetch is mirrored on both [GitHub](https://github.com/ve3dy/retrofetch) and [GitLab](https://gitlab.com/ve3dy/retrofetch).
@@ -177,7 +162,7 @@ Retrofetch is a library manager, not an emulator. Games and firmware are not bun
 
 ## License
 
-[MIT](LICENSE) &copy; 2026 Ve3dy
+[MITNC-1.0](LICENSE) &copy; 2026 Ve3dy
 
 ---
 
