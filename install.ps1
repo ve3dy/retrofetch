@@ -26,9 +26,9 @@ function Remove-FromUserPath {
     $norm = $Dir.TrimEnd('\')
     $current = [Environment]::GetEnvironmentVariable('Path', 'User')
     if ([string]::IsNullOrWhiteSpace($current)) { return }
-    $parts = $current -split ';' | Where-Object {
+    $parts = @($current -split ';' | Where-Object {
         -not [string]::IsNullOrWhiteSpace($_) -and ($_.TrimEnd('\') -ine $norm)
-    }
+    })
     [Environment]::SetEnvironmentVariable('Path', ($parts -join ';'), 'User')
 }
 
@@ -38,7 +38,7 @@ function Add-ToUserPath {
     $current = [Environment]::GetEnvironmentVariable('Path', 'User')
     $entries = @()
     if (-not [string]::IsNullOrWhiteSpace($current)) {
-        $entries = $current -split ';' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+        $entries = @($current -split ';' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
     }
     $exists = $false
     foreach ($entry in $entries) {
@@ -51,7 +51,7 @@ function Add-ToUserPath {
         $updated = if ($entries.Count -gt 0) { ($entries + $Dir) -join ';' } else { $Dir }
         [Environment]::SetEnvironmentVariable('Path', $updated, 'User')
     }
-    $sessionEntries = ($env:Path -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+    $sessionEntries = @(($env:Path -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
     $inSession = $false
     foreach ($entry in $sessionEntries) {
         if ($entry.TrimEnd('\') -ieq $norm) {
