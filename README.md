@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/ve3dy/retrofetch/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ve3dy/retrofetch/ci.yml?branch=master&style=flat-square&label=CI&color=22D987" alt="CI status"></a>
+  <a href="https://github.com/ve3dy/retrofetch/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ve3dy/retrofetch/ci.yml?branch=master&style=flat-square&label=CI&labelColor=1C1933" alt="CI status"></a>
   <a href="https://github.com/ve3dy/retrofetch/releases/latest"><img src="https://img.shields.io/github/v/release/ve3dy/retrofetch?style=flat-square&label=Release&color=4C35F0" alt="Latest release"></a>
   <a href="https://github.com/ve3dy/retrofetch"><img src="https://img.shields.io/github/languages/top/ve3dy/retrofetch?style=flat-square&color=1C1933" alt="Top language"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-1C1933?style=flat-square" alt="Platforms">
