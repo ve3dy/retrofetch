@@ -96,7 +96,7 @@ retrofetch
 - **Always-fresh catalogs (Stale-While-Revalidate)**: Cached game lists render immediately on launch while unloaded consoles and caches older than 10 minutes refresh quietly in the background (with per-host rate limiting, circuit breaking, and transient-error preservation).
 - **Ordered multi-provider fallback**: Routes Cartridge, Disc, and Modern tiers across configured HTTP archives, mirrors, and optional local qBittorrent torrent transfers.
 - **Safe, resumable transfers**: HTTP downloads write to `.part` files with validated `Range` (`206 Partial Content`) resume and atomic finalization. Local files are never clobbered.
-- **Honest DAT verification**: Verifies ROMs by CRC32, SHA-1, and MD5 against No-Intro and Redump XML DATs. Missing or unusable DATs are marked **Unverified**, never reported as verified. Archives are kept by default, and extraction and BIOS downloads are opt-in.
+- **DAT verification**: Verifies ROMs by CRC32, SHA-1, and MD5 against No-Intro and Redump XML DATs. Missing or unusable DATs are marked **Unverified**, never reported as verified. Archives are kept by default, and extraction and BIOS downloads are opt-in.
 
 ## Keyboard shortcuts
 

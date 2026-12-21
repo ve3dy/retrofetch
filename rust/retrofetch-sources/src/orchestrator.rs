@@ -1,7 +1,5 @@
 //! Per-console download orchestration, multi-disc grouping, DAT loading, and
 //! grouped torrent batch execution.
-//!
-//! Direct async Rust port of `retrofetch/orchestrator.py`.
 
 use std::collections::{HashMap, HashSet};
 use std::fs;

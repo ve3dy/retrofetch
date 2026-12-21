@@ -1,7 +1,5 @@
 //! Shared metadata transport, HTML/WordPress parsing, host-resolver dispatch,
 //! and safe staged HTTP transfers for Switch/modern archive sources.
-//!
-//! Direct async Rust port of `retrofetch/sources/_switch_archive.py`.
 
 use std::collections::{HashMap, HashSet};
 use std::fs;

@@ -1,6 +1,4 @@
 //! romsretro.com source adapter.
-//!
-//! Direct async Rust port of `retrofetch/sources/romsretro.py`.
 
 use std::path::{Path, PathBuf};
 

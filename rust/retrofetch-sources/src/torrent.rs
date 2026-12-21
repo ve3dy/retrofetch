@@ -1,7 +1,5 @@
 //! Run-scoped torrent coordinator and `DownloadSource` adapter backed by
 //! loopback-only qBittorrent 5.2.x.
-//!
-//! Direct async Rust port of `retrofetch/torrent.py`.
 
 use std::collections::hash_map::RandomState;
 use std::collections::{HashMap, HashSet};

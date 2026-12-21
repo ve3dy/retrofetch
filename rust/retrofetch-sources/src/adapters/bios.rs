@@ -1,6 +1,4 @@
 //! Console BIOS / firmware catalog and safe downloader.
-//!
-//! Direct async Rust port of `retrofetch/sources/bios.py`.
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};

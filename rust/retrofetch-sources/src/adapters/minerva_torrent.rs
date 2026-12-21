@@ -1,6 +1,4 @@
 //! Minerva collection torrent source adapter.
-//!
-//! Direct async Rust port of `retrofetch/sources/minerva_torrent.py`.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};

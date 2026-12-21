@@ -1,6 +1,4 @@
 //! vimm.net (Vimm's Lair Vault) catalog-only source adapter.
-//!
-//! Direct async Rust port of `retrofetch/sources/vimm.py`.
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

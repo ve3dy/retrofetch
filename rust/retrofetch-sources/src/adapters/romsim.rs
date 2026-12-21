@@ -1,6 +1,4 @@
 //! ROMsIM (`romsim.net`) source adapter for Nintendo Switch and Switch 2.
-//!
-//! Direct async Rust port of `retrofetch/sources/romsim.py`.
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

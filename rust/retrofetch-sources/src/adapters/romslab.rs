@@ -1,6 +1,4 @@
 //! RomsLab (`romslab.com`) source adapter for Switch, Switch 2, PS5, and Xbox Series X.
-//!
-//! Direct async Rust port of `retrofetch/sources/romslab.py`.
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};

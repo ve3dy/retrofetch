@@ -22,10 +22,8 @@ pub type TuiTerminal = Terminal<CrosstermBackend<Stdout>>;
 static TERMINAL_ACTIVE: AtomicBool = AtomicBool::new(false);
 static PANIC_HOOK_INSTALLED: Once = Once::new();
 
-/// Check whether the current stdout/environment supports running the interactive TUI.
-///
-/// Mirrors `retrofetch/cli.py:tui` checks for interactive TTY, MSYS2/MinGW (`MSYSTEM`),
-/// and PowerShell ISE (`PSEDIT`).
+/// Check whether the current stdout/environment supports running the interactive TUI
+/// (interactive TTY, non-MSYS2/MinGW `MSYSTEM`, and non-PowerShell ISE `PSEDIT`).
 pub fn is_supported_terminal() -> Result<(), String> {
     let is_tty = io::stdout().is_terminal();
     let msystem = std::env::var("MSYSTEM").ok();

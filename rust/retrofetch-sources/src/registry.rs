@@ -1,6 +1,4 @@
 //! Centralized source adapter metadata, discovery, and instantiation.
-//!
-//! Direct Rust port of `retrofetch/sources/registry.py`.
 
 use std::collections::HashSet;
 use std::sync::Arc;

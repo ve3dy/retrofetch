@@ -1,7 +1,5 @@
-//! Public Telegram channel feed adapter (`GAMESNintendoSWITCH`).
-//!
-//! Direct async Rust port of `retrofetch/sources/telegram_channel.py` and the shared
-//! safe download/staging contract from `retrofetch/sources/_switch_archive.py`.
+//! Public Telegram channel feed adapter (`GAMESNintendoSWITCH`) using the shared
+//! safe download/staging contract.
 
 use std::collections::HashMap;
 use std::ffi::OsStr;

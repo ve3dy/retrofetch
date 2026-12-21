@@ -1,6 +1,4 @@
 //! Ordered source fallback dispatcher and deferred torrent handoff.
-//!
-//! Direct async Rust port of `retrofetch/dispatcher.py`.
 
 use std::collections::{HashMap, HashSet};
 use std::path::Path;

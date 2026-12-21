@@ -1,7 +1,4 @@
 //! romsfun.com source adapter.
-//!
-//! Direct async Rust port of `retrofetch/sources/romsfun.py` and
-//! `retrofetch/sources/_cloudflare_base.py`.
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};

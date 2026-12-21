@@ -1,7 +1,5 @@
 //! Shared host link resolution, URL/filename validation, challenge detection,
 //! and payload identity verification.
-//!
-//! Direct port of `retrofetch/sources/_host_resolvers.py`.
 
 use std::collections::BTreeSet;
 use std::path::Path;

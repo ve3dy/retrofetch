@@ -1,7 +1,5 @@
 //! Loopback-only qBittorrent 5.2.x Web API client, managed profile preparation,
 //! executable discovery, and exclusive process locking.
-//!
-//! Direct async Rust port of `retrofetch/qbittorrent.py`.
 
 use std::collections::HashMap;
 use std::collections::hash_map::RandomState;

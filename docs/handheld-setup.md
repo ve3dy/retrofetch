@@ -284,7 +284,7 @@ Scrape in the user’s preferred language and region with fallback where appropr
 
 ## Automation responsibilities
 
-`retrofetch/handheld.py` provides deterministic inspection and verified-transfer commands; `retrofetch/library_audit.py` provides offline readiness checks. Existing `download`, `verify`, and `report` cover acquisition and state workflows. These tools are building blocks, not the stopping point or a standalone universal setup engine.
+`retrofetch handheld` (`rust/retrofetch-sources/src/handheld.rs`) provides deterministic inspection and verified-transfer commands, and `rust/retrofetch-core/src/library_audit.rs` provides offline readiness checks. Existing `download`, `verify`, and `report` cover acquisition and state workflows. These tools are building blocks, not the stopping point or a standalone universal setup engine.
 
 **The agent is the end-to-end automation layer.** It chooses popular systems/games, installs apps/cores, operates permission/import UIs, configures emulators/controllers/drivers/layouts, prepares content, manages the chosen frontend’s metadata/artwork, and verifies gameplay. Device-specific ownership, SAF grants, controller IDs, and GPU compatibility must be discovered and handled by the agent, not handed back as routine user work. Use app-supported import/save operations rather than blindly cloning another device’s files. Keep private progress checkpoints and resume after interruptions. Only genuine user-controlled authorization, missing private material, or demonstrated technical blockers warrant intervention; never report a blocked step as automated success.
 

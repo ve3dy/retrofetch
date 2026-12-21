@@ -1,6 +1,4 @@
 //! coolrom.com.au catalog-only source adapter.
-//!
-//! Direct async Rust port of `retrofetch/sources/coolrom.py`.
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

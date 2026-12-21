@@ -1,8 +1,7 @@
 //! Async wantlist fetching across ranked catalog sources with disk/LRU cache integration.
 //!
 //! Connects `retrofetch_core::wantlist_cache` and `retrofetch_core::ranker` with live
-//! `retrofetch_sources` adapters, matching `retrofetch/ranker.py::get_wantlist` and
-//! `retrofetch/wantlist_cache.py::get_or_fetch_wantlist`.
+//! `retrofetch_sources` adapters.
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;

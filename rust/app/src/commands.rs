@@ -1,5 +1,4 @@
-//! CLI command handlers providing full behavioral parity with Python `retrofetch/cli.py`
-//! and `retrofetch/handheld.py`.
+//! CLI command handlers for Retrofetch subcommands and handheld workflows.
 
 use std::fs;
 use std::io::IsTerminal;

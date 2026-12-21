@@ -1,6 +1,4 @@
 //! Minerva / Myrient HTTP directory index source adapter.
-//!
-//! Direct async Rust port of `retrofetch/sources/minerva_http.py`.
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};

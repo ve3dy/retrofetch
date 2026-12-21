@@ -1,6 +1,4 @@
 //! Internet Archive (`archive.org`) collection source adapter.
-//!
-//! Direct async Rust port of `retrofetch/sources/archive_org.py`.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
