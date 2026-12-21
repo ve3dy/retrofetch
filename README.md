@@ -88,7 +88,7 @@ retrofetch
 1. **First run.** Configure your `ROMs/` and `BIOS/` folders directly inside the terminal setup wizard (works locally and over SSH/tmux).
 2. **Browse & filter.** Filter consoles by media type (`c`: **Cartridge**, **Disc**, **Modern**) or list status (`l`), press `/` to fuzzy-search, or hit `Ctrl+K` to search games across all consoles at once.
 3. **Queue.** Press `Space` to queue games (`Ctrl+A` / `Ctrl+U` to queue or clear all matches).
-4. **Download.** Press `Enter` to review the queue and start transfers. `Esc` returns to browsing while downloads continue in the background; `F6` or `d` brings back the live transfer dashboard.
+4. **Download.** Press `Enter` to review the queue and start transfers. `Esc` returns to browsing while downloads keep running in the background, and `F6` or `d` opens the live transfer dashboard.
 
 ## Features
 
@@ -96,7 +96,7 @@ retrofetch
 - **Always-fresh catalogs (Stale-While-Revalidate)**: Cached game lists render immediately on launch while unloaded consoles and caches older than 10 minutes refresh quietly in the background (with per-host rate limiting, circuit breaking, and transient-error preservation).
 - **Ordered multi-provider fallback**: Routes Cartridge, Disc, and Modern tiers across configured HTTP archives, mirrors, and optional local qBittorrent torrent transfers.
 - **Safe, resumable transfers**: HTTP downloads write to `.part` files with validated `Range` (`206 Partial Content`) resume and atomic finalization. Local files are never clobbered.
-- **Honest DAT verification**: Verifies ROMs by CRC32, SHA-1, and MD5 against No-Intro and Redump XML DATs. Missing or unusable DATs are marked **Unverified**, never reported as verified. Archives are kept by default; extraction and BIOS downloads are explicit opt-ins.
+- **Honest DAT verification**: Verifies ROMs by CRC32, SHA-1, and MD5 against No-Intro and Redump XML DATs. Missing or unusable DATs are marked **Unverified**, never reported as verified. Archives are kept by default, and extraction and BIOS downloads are opt-in.
 
 ## Keyboard shortcuts
 
@@ -173,7 +173,7 @@ python -m pytest -q && python -m ruff check . && pyright
 
 Retrofetch is mirrored on both [GitHub](https://github.com/ve3dy/retrofetch) and [GitLab](https://gitlab.com/ve3dy/retrofetch).
 
-Retrofetch prepares and verifies your library; it is not an emulator. Games and firmware are not bundled. Use authorized content and respect provider terms.
+Retrofetch is a library manager, not an emulator. Games and firmware are not bundled. Use authorized content and respect provider terms.
 
 ## License
 
