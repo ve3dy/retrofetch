@@ -11,17 +11,17 @@
 </p>
 
 <p align="center">
+  <a href="#install"><b>Install</b></a>
+  &nbsp;&middot;&nbsp;
   <a href="#preview">Preview</a>
   &nbsp;&middot;&nbsp;
-  <a href="#quick-start"><b>Quick start</b></a>
+  <a href="#quick-start">Quick start</a>
   &nbsp;&middot;&nbsp;
   <a href="#features">Features</a>
   &nbsp;&middot;&nbsp;
   <a href="#keyboard-shortcuts">Shortcuts</a>
   &nbsp;&middot;&nbsp;
   <a href="#cli">CLI</a>
-  &nbsp;&middot;&nbsp;
-  <a href="#build-from-source"><b>Build</b></a>
   &nbsp;&middot;&nbsp;
   <a href="#configuration">Config</a>
 </p>
@@ -49,15 +49,40 @@
   </tr>
 </table>
 
+## Install
+
+Downloads the latest prebuilt binary from [GitHub Releases](https://github.com/ve3dy/retrofetch/releases/latest), verifies its SHA-256 checksum, and installs `retrofetch` to your user bin directory.
+
+**macOS & Linux**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.ps1 | iex
+```
+
+<details>
+<summary>Installer options, manual downloads, and uninstall</summary>
+
+- **Pin a version**: set `RETROFETCH_VERSION=v0.2.0` before running either installer.
+- **Custom location**: set `RETROFETCH_HOME` / `RETROFETCH_BIN_DIR` (macOS/Linux) or `RETROFETCH_INSTALL_DIR` (Windows).
+- **Uninstall**:
+  - macOS & Linux: `curl -fsSL https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.sh | sh -s -- --uninstall`
+  - Windows: `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ve3dy/retrofetch/master/install.ps1))) -Uninstall`
+- **Manual archives**: grab the `.tar.gz` or `.zip` directly from [GitHub Releases](https://github.com/ve3dy/retrofetch/releases/latest) (verified against `SHA256SUMS.txt`).
+
+</details>
+
 ## Quick start
 
-Download a prebuilt binary from [GitHub Releases](https://github.com/ve3dy/retrofetch/releases/latest), or build from source with Chrome TLS impersonation enabled:
+Launch the interactive TUI with:
 
-```bash
-git clone https://github.com/ve3dy/retrofetch.git
-cd retrofetch
-cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch --features retrofetch-sources/impersonate
-./rust/target/release/retrofetch
+```sh
+retrofetch
 ```
 
 1. **First run.** Configure your `ROMs/` and `BIOS/` folders directly inside the terminal setup wizard (works locally and over SSH/tmux).
