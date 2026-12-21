@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/assets/readme-banner.png" alt="Retrofetch — Download and verify ROMs from your terminal" width="100%">
+  <img src="docs/assets/readme-banner.png" alt="Retrofetch — Build your retro vault from the terminal" width="100%">
 </h1>
 
 <p align="center">
