@@ -1,0 +1,35 @@
+roms_root: "ROMs"
+bios_root: "BIOS"
+cache_dir: ".cache"
+log_file: "retrofetch.log"
+default_limit: 75
+region_priority:
+  - USA
+  - World
+  - Europe
+  - Japan
+exclude_keywords:
+  - "(Beta)"
+  - "(Proto)"
+  - "(Demo)"
+  - "(Sample)"
+  - "(Kiosk)"
+  - "(Trade Demo)"
+max_game_size_gb: null
+max_concurrent_downloads: 3
+# Most emulators read .zip/.7z archives directly. Keep archives by default.
+extract_archives: false
+# Windows default: Retrofetch runs qBittorrent in an isolated local profile.
+# Use "existing" only for a loopback Web API you already manage, or "disabled".
+torrent_mode: managed
+qbittorrent_path: null
+qbittorrent_url: "http://127.0.0.1:8080"
+source_fallback_by_class:
+  A: [minerva_torrent, archive_org, romsfun, romsretro]
+  B: [minerva_torrent, archive_org, romsretro]
+  # ROMsIM/RomsLab cover Switch, Switch 2, PS5 and Xbox Series X; Telegram backs up Switch links.
+  C: [minerva_torrent, archive_org, romsim, romslab, telegram, romsfun, romsretro]
+ranking_sources_by_class:
+  A: [minerva_http, archive_org, romsfun, romsretro]
+  B: [minerva_http, archive_org, romsretro]
+  C: [minerva_http, archive_org, telegram, romslab, romsim, romsfun, romsretro]
