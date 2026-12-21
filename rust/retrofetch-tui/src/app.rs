@@ -27,11 +27,11 @@ use crate::hit_map::{ClickTracker, HitTarget, LayoutHitMap, PaneId, ScrollAreaId
 use crate::modals::{HELP_LINES, PALETTE_COMMANDS, PaletteAction, render_active_modal};
 use crate::screens;
 use crate::screens::settings::{SETTINGS_FIELD_COUNT, SETTINGS_FIELDS, format_field_value};
-use crate::screens::setup::{SETUP_STEPS, step_fields};
 use crate::state::{
     ActiveTransfer, AppState, DirPickerTarget, HistoryFilter, HomePane, ModalId, QueuedItem,
     ScreenId,
 };
+use crate::state::{SetupFocus, SetupPhase};
 use crate::terminal::TerminalGuard;
 use crate::theme::Theme;
 
@@ -1205,7 +1205,27 @@ impl<B: TuiBackend> RetrofetchTui<B> {
     }
 
     fn handle_setup_key(&mut self, key: KeyEvent) {
-        let fields = step_fields(self.state.setup.step);
+        if self.state.setup.phase == SetupPhase::Syncing {
+            if matches!(
+                key.code,
+                KeyCode::Enter | KeyCode::Char(' ') | KeyCode::Esc | KeyCode::Char('s')
+            ) {
+                self.finish_setup_to_home(Some(
+                    "Opened Home · remaining game lists will finish syncing in the background"
+                        .to_string(),
+                ));
+            }
+            return;
+        }
+
+        if key.modifiers.contains(KeyModifiers::CONTROL)
+            && matches!(key.code, KeyCode::Char('s') | KeyCode::Char('S'))
+        {
+            if !self.state.setup.editing || self.commit_setup_edit() {
+                self.submit_setup();
+            }
+            return;
+        }
 
         if self.state.setup.editing {
             match key.code {
@@ -1214,19 +1234,11 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                     self.state.setup.error = None;
                 }
                 KeyCode::Enter => {
-                    if let Some(&field_idx) = fields.get(self.state.setup.selected_field) {
-                        let raw = self.state.setup.edit_input.value().to_string();
-                        match apply_field_edit(&mut self.state.setup.values, field_idx, &raw) {
-                            Ok(()) => {
-                                self.state.setup.editing = false;
-                                self.state.setup.error = None;
-                            }
-                            Err(err) => {
-                                self.state.setup.error = Some(err);
-                            }
-                        }
-                    } else {
-                        self.state.setup.editing = false;
+                    self.commit_setup_edit();
+                }
+                KeyCode::Tab => {
+                    if self.commit_setup_edit() {
+                        self.state.setup.focus = self.state.setup.focus.next();
                     }
                 }
                 _ => {
@@ -1243,37 +1255,38 @@ impl<B: TuiBackend> RetrofetchTui<B> {
             KeyCode::Esc | KeyCode::Char('q') => {
                 self.state.exit_code = Some(2);
             }
+            KeyCode::Tab => {
+                self.state.setup.focus = self.state.setup.focus.next();
+            }
+            KeyCode::BackTab => {
+                self.state.setup.focus = self.state.setup.focus.prev();
+            }
             KeyCode::Down | KeyCode::Char('j') => {
-                move_index(&mut self.state.setup.selected_field, 1, fields.len());
+                self.state.setup.focus = self.state.setup.focus.move_down();
             }
             KeyCode::Up | KeyCode::Char('k') => {
-                move_index(&mut self.state.setup.selected_field, -1, fields.len());
+                self.state.setup.focus = self.state.setup.focus.move_up();
+            }
+            KeyCode::Right | KeyCode::Char('l') => {
+                self.state.setup.focus = self.state.setup.focus.move_right();
+            }
+            KeyCode::Left | KeyCode::Char('h') => {
+                self.state.setup.focus = self.state.setup.focus.move_left();
             }
             KeyCode::Char('o') => {
-                self.open_setup_dir_picker();
+                let idx = self.state.setup.focus.dir_field_index().unwrap_or(0);
+                self.open_setup_dir_picker_for(idx);
             }
-            KeyCode::Char('b') => {
-                if self.state.setup.step > 0 {
-                    self.state.setup.step -= 1;
-                    self.state.setup.selected_field = 0;
-                    self.state.setup.error = None;
+            KeyCode::Enter | KeyCode::Char(' ') => match self.state.setup.focus {
+                SetupFocus::SaveButton => self.submit_setup(),
+                SetupFocus::CancelButton => {
+                    self.state.exit_code = Some(2);
                 }
-            }
-            KeyCode::Char('n') => {
-                if self.state.setup.step + 1 < SETUP_STEPS {
-                    self.state.setup.step += 1;
-                    self.state.setup.selected_field = 0;
-                    self.state.setup.error = None;
-                }
-            }
-            KeyCode::Enter | KeyCode::Char(' ') => {
-                if self.state.setup.step + 1 >= SETUP_STEPS {
-                    self.state
-                        .push_cmd(BackendCmd::CompleteSetup(self.state.setup.values.clone()));
-                } else {
-                    self.activate_setup_field();
-                }
-            }
+                SetupFocus::RomsBrowse => self.open_setup_dir_picker_for(0),
+                SetupFocus::BiosBrowse => self.open_setup_dir_picker_for(1),
+                SetupFocus::RomsInput => self.begin_setup_field_edit(0),
+                SetupFocus::BiosInput => self.begin_setup_field_edit(1),
+            },
             _ => {}
         }
     }
@@ -1629,13 +1642,16 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                             }
                         }
                     }
-                    ScreenId::Setup => {
-                        let fields = step_fields(self.state.setup.step);
-                        if idx < fields.len() {
-                            self.state.setup.selected_field = idx;
-                            if is_double {
-                                self.activate_setup_field();
-                            }
+                    ScreenId::Setup if self.state.setup.phase == SetupPhase::Folders => {
+                        if self.state.setup.editing {
+                            let _ = self.commit_setup_edit();
+                        }
+                        if idx == 0 {
+                            self.state.setup.focus = SetupFocus::RomsInput;
+                            self.begin_setup_field_edit(0);
+                        } else if idx == 1 {
+                            self.state.setup.focus = SetupFocus::BiosInput;
+                            self.begin_setup_field_edit(1);
                         }
                     }
                     _ => {}
@@ -1731,22 +1747,35 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                 ));
             }
             "browse_settings_dir" => self.open_settings_dir_picker(),
-            "setup_back" => {
-                if self.state.setup.step > 0 {
-                    self.state.setup.step -= 1;
-                    self.state.setup.selected_field = 0;
-                    self.state.setup.error = None;
+            "setup_browse_roms" => {
+                if self.state.setup.editing {
+                    let _ = self.commit_setup_edit();
+                }
+                self.state.setup.focus = SetupFocus::RomsBrowse;
+                self.open_setup_dir_picker_for(0);
+            }
+            "setup_browse_bios" => {
+                if self.state.setup.editing {
+                    let _ = self.commit_setup_edit();
+                }
+                self.state.setup.focus = SetupFocus::BiosBrowse;
+                self.open_setup_dir_picker_for(1);
+            }
+            "setup_save" => {
+                if !self.state.setup.editing || self.commit_setup_edit() {
+                    self.state.setup.focus = SetupFocus::SaveButton;
+                    self.submit_setup();
                 }
             }
-            "setup_next" => {
-                if self.state.setup.step + 1 >= SETUP_STEPS {
-                    self.state
-                        .push_cmd(BackendCmd::CompleteSetup(self.state.setup.values.clone()));
-                } else {
-                    self.state.setup.step += 1;
-                    self.state.setup.selected_field = 0;
-                    self.state.setup.error = None;
-                }
+            "setup_cancel" => {
+                self.state.setup.editing = false;
+                self.state.exit_code = Some(2);
+            }
+            "setup_skip_sync" => {
+                self.finish_setup_to_home(Some(
+                    "Opened Home · remaining game lists will finish syncing in the background"
+                        .to_string(),
+                ));
             }
             _ => {}
         }
@@ -1768,6 +1797,14 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                 self.state.refilter_home_consoles();
                 if needs_setup {
                     self.state.screen = ScreenId::Setup;
+                    self.state.setup.phase = SetupPhase::Folders;
+                } else if self.state.screen == ScreenId::Setup
+                    && self.state.setup.phase == SetupPhase::Syncing
+                {
+                    if torrent_missing {
+                        self.state.setup.pending_torrent_setup = true;
+                    }
+                    self.start_catalog_sync(false);
                 } else {
                     self.state.request_home_preview_if_needed();
                     self.start_catalog_sync(false);
@@ -1801,6 +1838,16 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                     self.state.catalog_sync.unloaded_remaining =
                         self.state.catalog_sync.unloaded_remaining.saturating_sub(1);
                 }
+                if self.state.screen == ScreenId::Setup
+                    && self.state.setup.phase == SetupPhase::Syncing
+                {
+                    self.state.setup.sync_games_found = self
+                        .state
+                        .setup
+                        .sync_games_found
+                        .saturating_add(title_count);
+                    self.state.setup.sync_current = Some(console.clone());
+                }
                 self.state.update_console_catalog_status(
                     &console,
                     title_count,
@@ -1832,6 +1879,17 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                 self.state.catalog_sync.active = false;
                 self.state.catalog_sync.user_triggered = false;
                 self.state.catalog_sync.unloaded_remaining = 0;
+                if self.state.screen == ScreenId::Setup
+                    && self.state.setup.phase == SetupPhase::Syncing
+                {
+                    let msg = if loaded > 0 {
+                        format!("Setup complete · loaded game lists for {loaded} consoles")
+                    } else {
+                        "Setup complete · config.yml created".to_string()
+                    };
+                    self.finish_setup_to_home(Some(msg));
+                    return;
+                }
                 if loaded > 0 && refreshed > 0 {
                     self.state.show_toast(
                         format!("Loaded {loaded} game lists · updated {refreshed}"),
@@ -2102,10 +2160,19 @@ impl<B: TuiBackend> RetrofetchTui<B> {
                 self.state.settings = values.clone();
                 self.state.settings_ui.values = values;
                 self.state.setup.error = None;
-                self.state.screen = ScreenId::Home;
-                self.state.request_home_preview_if_needed();
-                self.state
-                    .show_toast("Setup complete — config.yml created", ToastKind::Success);
+                let has_unloaded = self.state.consoles.iter().any(|c| {
+                    c.available && c.catalog_status == crate::backend::CatalogStatus::NotFetched
+                });
+                if has_unloaded {
+                    self.state.setup.phase = SetupPhase::Syncing;
+                    self.state.setup.sync_games_found = 0;
+                    self.state.setup.sync_current = None;
+                    self.start_catalog_sync(false);
+                } else {
+                    self.finish_setup_to_home(Some(
+                        "Setup complete · config.yml created".to_string(),
+                    ));
+                }
             }
             BackendEvent::DependenciesLoaded {
                 platform,
@@ -2600,20 +2667,54 @@ impl<B: TuiBackend> RetrofetchTui<B> {
         }
     }
 
-    fn activate_setup_field(&mut self) {
-        let fields = step_fields(self.state.setup.step);
-        let Some(&field_idx) = fields.get(self.state.setup.selected_field) else {
-            return;
+    fn begin_setup_field_edit(&mut self, field_idx: usize) {
+        let raw = raw_field_value(&self.state.setup.values, field_idx);
+        self.state.setup.edit_input = Input::from(raw);
+        self.state.setup.editing = true;
+        self.state.setup.error = None;
+    }
+
+    fn commit_setup_edit(&mut self) -> bool {
+        let Some(field_idx) = self.state.setup.focus.dir_field_index() else {
+            self.state.setup.editing = false;
+            return true;
         };
-        let spec = SETTINGS_FIELDS[field_idx];
-        if spec.is_toggle {
-            toggle_field(&mut self.state.setup.values, field_idx);
-            self.state.setup.error = None;
-        } else {
-            let raw = raw_field_value(&self.state.setup.values, field_idx);
-            self.state.setup.edit_input = Input::from(raw);
-            self.state.setup.editing = true;
-            self.state.setup.error = None;
+        let raw = self.state.setup.edit_input.value().to_string();
+        match apply_field_edit(&mut self.state.setup.values, field_idx, &raw) {
+            Ok(()) => {
+                self.state.setup.editing = false;
+                self.state.setup.error = None;
+                true
+            }
+            Err(err) => {
+                self.state.setup.error = Some(err);
+                false
+            }
+        }
+    }
+
+    fn submit_setup(&mut self) {
+        if self.state.setup.values.roms_root.as_os_str().is_empty()
+            || self.state.setup.values.bios_root.as_os_str().is_empty()
+        {
+            self.state.setup.error = Some("Games and BIOS folders must not be empty.".to_string());
+            return;
+        }
+        self.state.setup.error = None;
+        self.state
+            .push_cmd(BackendCmd::CompleteSetup(self.state.setup.values.clone()));
+    }
+
+    fn finish_setup_to_home(&mut self, toast: Option<String>) {
+        self.state.setup.phase = SetupPhase::Folders;
+        self.state.screen = ScreenId::Home;
+        self.state.request_home_preview_if_needed();
+        if self.state.setup.pending_torrent_setup {
+            self.state.setup.pending_torrent_setup = false;
+            self.state.modal = Some(ModalId::TorrentSetup);
+        }
+        if let Some(msg) = toast {
+            self.state.show_toast(msg, ToastKind::Success);
         }
     }
 
@@ -2627,11 +2728,8 @@ impl<B: TuiBackend> RetrofetchTui<B> {
         }
     }
 
-    fn open_setup_dir_picker(&mut self) {
-        let fields = step_fields(self.state.setup.step);
-        if let Some(&field_idx) = fields.get(self.state.setup.selected_field)
-            && SETTINGS_FIELDS[field_idx].is_dir
-        {
+    fn open_setup_dir_picker_for(&mut self, field_idx: usize) {
+        if field_idx < SETTINGS_FIELD_COUNT && SETTINGS_FIELDS[field_idx].is_dir {
             let initial = dir_field_path(&self.state.setup.values, field_idx);
             let title = format!("Select {}", SETTINGS_FIELDS[field_idx].label);
             self.state.dir_picker = Some(DirPickerState::new(title, initial));
@@ -3449,6 +3547,65 @@ mod tests {
         // Cancelling setup with Esc returns exit code 2.
         app.handle_key(key(KeyCode::Esc));
         assert_eq!(app.state.exit_code, Some(2));
+    }
+
+    #[tokio::test]
+    async fn first_run_setup_enter_saves_syncs_and_transitions_to_home() {
+        let backend = Arc::new(MockBackend {
+            needs_setup: true,
+            ..MockBackend::default()
+        });
+        let mut app = RetrofetchTui::with_theme(backend.clone(), Theme::default());
+        app.state.push_cmd(BackendCmd::LoadInitial);
+        app.flush_pending_cmds().await;
+        assert_eq!(app.state.screen, ScreenId::Setup);
+        assert_eq!(app.state.setup.phase, SetupPhase::Folders);
+        assert_eq!(app.state.setup.focus, SetupFocus::SaveButton);
+
+        // Clicking Browse opens the directory picker for Games folder immediately.
+        app.handle_action_button("setup_browse_roms");
+        assert_eq!(
+            app.state.modal,
+            Some(ModalId::DirPicker(DirPickerTarget::SetupField(0)))
+        );
+        app.handle_key(key(KeyCode::Esc));
+        assert_eq!(app.state.modal, None);
+
+        // Focusing Save & Continue and pressing Enter saves config and enters Syncing phase.
+        app.state.setup.focus = SetupFocus::SaveButton;
+        app.handle_key(key(KeyCode::Enter));
+        app.flush_pending_cmds().await;
+        assert!(
+            backend
+                .recorded_cmds()
+                .iter()
+                .any(|c| matches!(c, BackendCmd::CompleteSetup(_)))
+        );
+        assert_eq!(app.state.screen, ScreenId::Setup);
+        assert_eq!(app.state.setup.phase, SetupPhase::Syncing);
+
+        // Once the initial SyncCatalogs command completes, Setup transitions automatically to Home.
+        app.flush_pending_cmds().await;
+        assert_eq!(app.state.screen, ScreenId::Home);
+    }
+
+    #[tokio::test]
+    async fn first_run_setup_syncing_screen_can_skip_to_home() {
+        let backend = Arc::new(MockBackend {
+            needs_setup: true,
+            ..MockBackend::default()
+        });
+        let mut app = RetrofetchTui::with_theme(backend, Theme::default());
+        app.state.push_cmd(BackendCmd::LoadInitial);
+        app.flush_pending_cmds().await;
+        app.state.setup.phase = SetupPhase::Syncing;
+        app.state.catalog_sync.active = true;
+        app.state.catalog_sync.total = 93;
+        app.state.catalog_sync.done = 10;
+
+        app.handle_action_button("setup_skip_sync");
+        assert_eq!(app.state.screen, ScreenId::Home);
+        assert!(app.state.catalog_sync.active);
     }
 
     #[tokio::test]

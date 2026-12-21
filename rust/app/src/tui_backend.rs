@@ -929,8 +929,12 @@ impl TuiBackend for LiveTuiBackend {
                                     empty_counter.fetch_add(1, Ordering::Relaxed);
                                 }
                                 let done = done_counter.fetch_add(1, Ordering::Relaxed) + 1;
-                                let cache_age = load_cached(&cfg.cache_dir, &entry.shortname)
-                                    .map(|c| Self::format_age(c.cached_at));
+                                let cache_age = if title_count > 0 {
+                                    Some("just now".to_string())
+                                } else {
+                                    load_cached(&cfg.cache_dir, &entry.shortname)
+                                        .map(|c| Self::format_age(c.cached_at))
+                                };
                                 let _ = tx.send(BackendEvent::ConsoleCatalogSynced {
                                     console: entry.shortname,
                                     title_count,
@@ -941,7 +945,7 @@ impl TuiBackend for LiveTuiBackend {
                                 });
                             }
                         })
-                        .buffer_unordered(4)
+                        .buffer_unordered(12)
                         .collect::<Vec<()>>()
                         .await;
 

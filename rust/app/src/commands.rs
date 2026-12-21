@@ -749,14 +749,13 @@ pub async fn run_tui_cmd(args: TuiArgs) -> ExitCode {
         let cfg_parent = resolved_config_path
             .parent()
             .unwrap_or_else(|| Path::new("."));
-        let bios_root = library_root
-            .parent()
-            .unwrap_or_else(|| Path::new("."))
-            .join("BIOS");
+        let library_parent = library_root.parent().unwrap_or(cfg_parent);
+        let bios_root = library_parent.join("BIOS");
+        let cache_dir = library_parent.join("cache");
         serde_json::from_value::<Config>(serde_json::json!({
             "roms_root": library_root,
             "bios_root": bios_root,
-            "cache_dir": cfg_parent.join("cache"),
+            "cache_dir": cache_dir,
             "log_file": cfg_parent.join("retrofetch.log"),
         }))
         .expect("default TUI Config construction failed")
@@ -790,7 +789,7 @@ pub async fn run_tui_cmd(args: TuiArgs) -> ExitCode {
     };
 
     if code == 2 && first_run {
-        println!("Setup cancelled. Run `retrofetch tui` again when ready.");
+        println!("Setup cancelled. Run `retrofetch` again when ready.");
     }
     let clamped = match code {
         0 => 0u8,

@@ -18,7 +18,7 @@ pub const USER_AGENT: &str = concat!(
     " (+https://gitlab.com/ve3dy/retrofetch)"
 );
 
-pub const DEFAULT_MIN_HOST_INTERVAL: Duration = Duration::from_millis(250);
+pub const DEFAULT_MIN_HOST_INTERVAL: Duration = Duration::from_millis(100);
 pub const CIRCUIT_BREAKER_THRESHOLD: u32 = 5;
 pub const CIRCUIT_BREAKER_COOLDOWN: Duration = Duration::from_secs(60);
 pub const MAX_METADATA_BYTES: usize = 4 * 1024 * 1024;
@@ -198,7 +198,7 @@ struct HostSlotState {
     circuit_until: Option<Instant>,
 }
 
-/// Per-host request pacing (`0.25s` default) and circuit breaker (`5x 403/429` -> `60s`).
+/// Per-host request pacing (`0.10s` default) and circuit breaker (`5x 403/429` -> `60s`).
 #[derive(Debug)]
 pub struct HostRateLimiter {
     min_interval: Duration,
@@ -333,7 +333,7 @@ impl HostRateLimiter {
 static DEFAULT_RATE_LIMITER: LazyLock<Arc<HostRateLimiter>> =
     LazyLock::new(|| Arc::new(HostRateLimiter::default()));
 
-/// Process-wide default `HostRateLimiter` (`0.25s` per host, 5x 403/429 -> 60s).
+/// Process-wide default `HostRateLimiter` (`0.10s` per host, 5x 403/429 -> 60s).
 pub fn default_rate_limiter() -> &'static Arc<HostRateLimiter> {
     &DEFAULT_RATE_LIMITER
 }

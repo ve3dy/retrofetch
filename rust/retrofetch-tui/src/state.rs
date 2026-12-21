@@ -530,15 +530,123 @@ pub struct SettingsState {
     pub error: Option<String>,
 }
 
-/// State for the First-Run Setup Wizard screen.
+/// Focused interactive control on the First-Run Setup card.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum SetupFocus {
+    RomsInput,
+    RomsBrowse,
+    BiosInput,
+    BiosBrowse,
+    #[default]
+    SaveButton,
+    CancelButton,
+}
+
+impl SetupFocus {
+    /// Advance focus in logical Tab order.
+    #[must_use]
+    pub const fn next(self) -> Self {
+        match self {
+            Self::RomsInput => Self::RomsBrowse,
+            Self::RomsBrowse => Self::BiosInput,
+            Self::BiosInput => Self::BiosBrowse,
+            Self::BiosBrowse => Self::SaveButton,
+            Self::SaveButton => Self::CancelButton,
+            Self::CancelButton => Self::RomsInput,
+        }
+    }
+
+    /// Move focus backward in logical Shift+Tab order.
+    #[must_use]
+    pub const fn prev(self) -> Self {
+        match self {
+            Self::RomsInput => Self::CancelButton,
+            Self::RomsBrowse => Self::RomsInput,
+            Self::BiosInput => Self::RomsBrowse,
+            Self::BiosBrowse => Self::BiosInput,
+            Self::SaveButton => Self::BiosBrowse,
+            Self::CancelButton => Self::SaveButton,
+        }
+    }
+
+    /// Move focus down one visual row.
+    #[must_use]
+    pub const fn move_down(self) -> Self {
+        match self {
+            Self::RomsInput => Self::BiosInput,
+            Self::RomsBrowse => Self::BiosBrowse,
+            Self::BiosInput | Self::BiosBrowse => Self::SaveButton,
+            Self::SaveButton | Self::CancelButton => Self::SaveButton,
+        }
+    }
+
+    /// Move focus up one visual row.
+    #[must_use]
+    pub const fn move_up(self) -> Self {
+        match self {
+            Self::RomsInput | Self::RomsBrowse => Self::RomsInput,
+            Self::BiosInput => Self::RomsInput,
+            Self::BiosBrowse => Self::RomsBrowse,
+            Self::SaveButton => Self::BiosInput,
+            Self::CancelButton => Self::BiosBrowse,
+        }
+    }
+
+    /// Move focus left within the current row.
+    #[must_use]
+    pub const fn move_left(self) -> Self {
+        match self {
+            Self::RomsBrowse => Self::RomsInput,
+            Self::BiosBrowse => Self::BiosInput,
+            Self::CancelButton => Self::SaveButton,
+            other => other,
+        }
+    }
+
+    /// Move focus right within the current row.
+    #[must_use]
+    pub const fn move_right(self) -> Self {
+        match self {
+            Self::RomsInput => Self::RomsBrowse,
+            Self::BiosInput => Self::BiosBrowse,
+            Self::SaveButton => Self::CancelButton,
+            other => other,
+        }
+    }
+
+    /// Associated directory field index (`0` = ROMs, `1` = BIOS), if focused on a folder row.
+    #[must_use]
+    pub const fn dir_field_index(self) -> Option<usize> {
+        match self {
+            Self::RomsInput | Self::RomsBrowse => Some(0),
+            Self::BiosInput | Self::BiosBrowse => Some(1),
+            Self::SaveButton | Self::CancelButton => None,
+        }
+    }
+}
+
+/// Active phase of the First-Run Setup screen.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum SetupPhase {
+    /// Step 1: Choose Games & BIOS folders and press Enter to Save & Continue.
+    #[default]
+    Folders,
+    /// Step 2: Initial catalog preload with live progress bar and Skip & Open Now button.
+    Syncing,
+}
+
+/// State for the First-Run Setup screen.
 #[derive(Debug, Clone, Default)]
 pub struct SetupState {
-    pub step: usize,
+    pub phase: SetupPhase,
     pub values: SettingsValues,
-    pub selected_field: usize,
+    pub focus: SetupFocus,
     pub editing: bool,
     pub edit_input: Input,
     pub error: Option<String>,
+    pub sync_games_found: usize,
+    pub sync_current: Option<String>,
+    pub pending_torrent_setup: bool,
 }
 
 /// State for the Torrent Setup overlay modal.
