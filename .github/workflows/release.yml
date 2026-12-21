@@ -49,7 +49,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-14
+          - runner: macos-latest
             target_label: macos-arm64
             ext: tar.gz
             bin_name: retrofetch
