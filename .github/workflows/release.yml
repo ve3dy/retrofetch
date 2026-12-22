@@ -27,11 +27,18 @@ jobs:
         with:
           workspaces: "rust -> target"
 
+      - name: Install native build dependencies (Linux)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libclang-dev cmake perl binutils
+
       - name: Format, clippy & tests
         run: |
           cargo fmt --manifest-path rust/Cargo.toml --all -- --check
           cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings
+          cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --features retrofetch-sources/impersonate -- -D warnings
           cargo test --manifest-path rust/Cargo.toml --workspace -q
+          cargo test --manifest-path rust/Cargo.toml --workspace --features retrofetch-sources/impersonate -q
 
       - name: Verify release tag matches Cargo.toml
         if: startsWith(github.ref, 'refs/tags/')
@@ -71,8 +78,28 @@ jobs:
         with:
           workspaces: "rust -> target"
 
+      - name: Install native build dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libclang-dev cmake perl binutils
+
+      - name: Install native build dependencies (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command nasm -ErrorAction SilentlyContinue)) {
+            choco install -y --no-progress nasm
+            if (Test-Path "C:\Program Files\NASM") {
+              Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files\NASM"
+            }
+          }
+          if (-not $env:LIBCLANG_PATH -and (Test-Path "C:\Program Files\LLVM\bin")) {
+            Add-Content -Path $env:GITHUB_ENV -Value "LIBCLANG_PATH=C:\Program Files\LLVM\bin"
+          }
+
       - name: Build release binary
-        run: cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch
+        run: cargo build --manifest-path rust/Cargo.toml --release --bin retrofetch --features retrofetch-sources/impersonate
 
       - name: Package archive (POSIX)
         if: runner.os != 'Windows'
