@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use percent_encoding::percent_decode_str;
 use regex::Regex;
-use reqwest::header::{HeaderName, HeaderValue, REFERER};
+use reqwest::header::{COOKIE, HeaderMap, HeaderName, HeaderValue, REFERER};
 use reqwest::{Method, StatusCode};
 use scraper::{Html, Selector};
 use tokio_util::sync::CancellationToken;
@@ -173,6 +173,48 @@ pub fn parse_positive_int(value: &str) -> Option<u64> {
     }
     let parsed = stripped.parse::<u64>().ok()?;
     (parsed > 0).then_some(parsed)
+}
+
+fn absorb_response_cookies(headers: &HeaderMap, jar: &mut Vec<(String, String)>) {
+    for value in headers.get_all("set-cookie") {
+        let Ok(raw) = value.to_str() else {
+            continue;
+        };
+        let Some(pair) = raw.split(';').next() else {
+            continue;
+        };
+        let Some((name, val)) = pair.split_once('=') else {
+            continue;
+        };
+        let name = name.trim();
+        let val = val.trim();
+        if name.is_empty() {
+            continue;
+        }
+        if let Some(existing) = jar
+            .iter_mut()
+            .find(|(key, _)| key.eq_ignore_ascii_case(name))
+        {
+            existing.1 = val.to_string();
+        } else {
+            jar.push((name.to_string(), val.to_string()));
+        }
+    }
+}
+
+fn apply_cookie_header(jar: &[(String, String)], opts: &mut RequestOptions) -> SourceResult<()> {
+    if jar.is_empty() {
+        return Ok(());
+    }
+    let joined = jar
+        .iter()
+        .map(|(name, value)| format!("{name}={value}"))
+        .collect::<Vec<_>>()
+        .join("; ");
+    let header = HeaderValue::from_str(&joined)
+        .map_err(|_| SourceError::unavailable("HTTP cookie header is invalid"))?;
+    opts.headers.insert(COOKIE, header);
+    Ok(())
 }
 
 /// Extract a filename from an HTTP `Content-Disposition` header value.
@@ -673,8 +715,8 @@ pub async fn resolve_mediafire_with_config(
     }
 
     let filename = metadata
-        .header("content-disposition")
-        .and_then(content_disposition_filename)
+        .header_lossy("content-disposition")
+        .and_then(|value| content_disposition_filename(&value))
         .or_else(|| {
             Url::parse(&direct).ok().and_then(|u| {
                 let seg = u.path().rsplit('/').next()?;
@@ -743,16 +785,57 @@ pub async fn resolve_buffdrive_with_config(
         ));
     }
 
-    let mut html_opts =
-        RequestOptions::metadata(source_name, config.url_policy(&config.buffdrive_hosts));
-    html_opts.cancel = cancel.cloned();
-    let html_resp = client
-        .send(Method::GET, host_url.as_str(), html_opts)
-        .await?;
-    let body = html_resp.text();
-    let (filename, endpoint_str) = {
-        let doc = Html::parse_document(&body);
+    let expected_host = config
+        .buffdrive_hosts
+        .first()
+        .map(String::as_str)
+        .unwrap_or("buffdrive.com");
+    let mut current_url = host_url.to_string();
+    let mut jar: Vec<(String, String)> = Vec::new();
+    let mut filename: Option<String> = None;
 
+    for _ in 0..8 {
+        let mut page_opts =
+            RequestOptions::metadata(source_name, config.url_policy(&config.buffdrive_hosts))
+                .follow_redirects(false)
+                .require_html(false);
+        page_opts.cancel = cancel.cloned();
+        if let Ok(v) = HeaderValue::from_str(host_page) {
+            page_opts.headers.insert(REFERER, v);
+        }
+        apply_cookie_header(&jar, &mut page_opts)?;
+
+        let resp = client.send(Method::GET, &current_url, page_opts).await?;
+        absorb_response_cookies(&resp.headers, &mut jar);
+
+        if resp.status == StatusCode::FOUND {
+            let Some(location) = resp.header("location").filter(|s| !s.is_empty()) else {
+                return Err(SourceError::unavailable(
+                    "Buffdrive download redirect unavailable",
+                ));
+            };
+            let direct_url = config.validate_url(location, &config.buffdrive_direct_hosts)?;
+            let filename = filename.ok_or_else(|| {
+                SourceError::unavailable("Buffdrive download page has no filename")
+            })?;
+            return ResolvedLink {
+                url: direct_url.to_string(),
+                filename,
+                expected_size: None,
+                game_page: game_page.to_string(),
+                host_page: host_page.to_string(),
+            }
+            .into_candidate(source_name);
+        }
+        if resp.status != StatusCode::OK {
+            return Err(SourceError::unavailable(format!(
+                "Buffdrive HTTP {}",
+                resp.status.as_u16()
+            )));
+        }
+
+        let body = resp.text();
+        let doc = Html::parse_document(&body);
         let title_el = doc.select(&TITLE_SELECTOR).next();
         let mut endpoints = BTreeSet::new();
         for node in doc.select(&ONCLICK_SELECTOR) {
@@ -764,64 +847,36 @@ pub async fn resolve_buffdrive_with_config(
                 endpoints.insert(validated.to_string());
             }
         }
-
         if title_el.is_none() || endpoints.len() != 1 {
             return Err(SourceError::unavailable(
                 "Buffdrive did not provide one supported download button",
             ));
         }
-
-        let raw_title = element_text_trimmed(title_el.unwrap());
-        let filename = BUFFDRIVE_SUFFIX_RE.replace(&raw_title, "").into_owned();
-        validate_filename(&filename)?;
+        if filename.is_none() {
+            let raw_title = element_text_trimmed(title_el.unwrap());
+            let parsed = BUFFDRIVE_SUFFIX_RE.replace(&raw_title, "").into_owned();
+            validate_filename(&parsed)?;
+            filename = Some(parsed);
+        }
 
         let endpoint_str = endpoints.into_iter().next().unwrap();
-        (filename, endpoint_str)
-    };
-    let endpoint_url = Url::parse(&endpoint_str)
-        .map_err(|_| SourceError::unavailable("Buffdrive returned an invalid download endpoint"))?;
-    let expected_host = config
-        .buffdrive_hosts
-        .first()
-        .map(String::as_str)
-        .unwrap_or("buffdrive.com");
-    if endpoint_url.host_str() != Some(expected_host)
-        || endpoint_url.path() != host_url.path()
-        || !endpoint_url.query().is_some_and(|q| q.starts_with("pt="))
-    {
-        return Err(SourceError::unavailable(
-            "Buffdrive returned an invalid download endpoint",
-        ));
+        let endpoint_url = Url::parse(&endpoint_str).map_err(|_| {
+            SourceError::unavailable("Buffdrive returned an invalid download endpoint")
+        })?;
+        if endpoint_url.host_str() != Some(expected_host)
+            || endpoint_url.path() != host_url.path()
+            || !endpoint_url.query().is_some_and(|q| q.starts_with("pt="))
+        {
+            return Err(SourceError::unavailable(
+                "Buffdrive returned an invalid download endpoint",
+            ));
+        }
+        current_url = endpoint_str;
     }
 
-    let mut dl_opts =
-        RequestOptions::metadata(source_name, config.url_policy(&config.buffdrive_hosts))
-            .follow_redirects(false)
-            .require_html(false);
-    dl_opts.cancel = cancel.cloned();
-    if let Ok(v) = HeaderValue::from_str(host_page) {
-        dl_opts.headers.insert(REFERER, v);
-    }
-
-    let resp = client
-        .send(Method::GET, endpoint_url.as_str(), dl_opts)
-        .await?;
-    let direct = resp.header("location").map(str::to_string);
-    if resp.status != StatusCode::FOUND || direct.as_deref().unwrap_or("").is_empty() {
-        return Err(SourceError::unavailable(
-            "Buffdrive download redirect unavailable",
-        ));
-    }
-    let direct_url =
-        config.validate_url(direct.as_deref().unwrap(), &config.buffdrive_direct_hosts)?;
-    ResolvedLink {
-        url: direct_url.to_string(),
-        filename,
-        expected_size: None,
-        game_page: game_page.to_string(),
-        host_page: host_page.to_string(),
-    }
-    .into_candidate(source_name)
+    Err(SourceError::unavailable(
+        "Buffdrive download redirect unavailable",
+    ))
 }
 
 /// Resolve a Filekeeper (`filekeeper.net/<id>[/<filename>]`) page to a `DownloadCandidate`.
@@ -875,9 +930,15 @@ pub async fn resolve_filekeeper_with_config(
         ));
     }
     let file_id = parts[0];
+    // Filekeeper/WPS redirects `/code` to `/download` and expects the file_code
+    // cookie set by that first response. Carrying it explicitly also keeps
+    // concurrent resolutions on the shared client isolated from each other.
+    let file_cookie = HeaderValue::from_str(&format!("file_code={file_id}"))
+        .map_err(|_| SourceError::unavailable("Filekeeper returned an invalid file identity"))?;
 
     let mut get_opts =
         RequestOptions::metadata(source_name, config.url_policy(&config.filekeeper_hosts));
+    get_opts.headers.insert(COOKIE, file_cookie.clone());
     get_opts.cancel = cancel.cloned();
     let resp = client
         .send(Method::GET, host_url.as_str(), get_opts)
@@ -952,6 +1013,7 @@ pub async fn resolve_filekeeper_with_config(
         RequestOptions::metadata(source_name, config.url_policy(&config.filekeeper_hosts))
             .follow_redirects(false)
             .require_html(false);
+    post_opts.headers.insert(COOKIE, file_cookie);
     post_opts.cancel = cancel.cloned();
     if let Ok(v) = HeaderValue::from_str(download_page.as_str()) {
         post_opts.headers.insert(REFERER, v);
@@ -997,8 +1059,8 @@ pub async fn resolve_filekeeper_with_config(
     }
 
     let mut actual_filename = metadata
-        .header("content-disposition")
-        .and_then(content_disposition_filename);
+        .header_lossy("content-disposition")
+        .and_then(|value| content_disposition_filename(&value));
     if actual_filename.is_none() {
         let basename = percent_decode_str(
             direct
@@ -1258,7 +1320,7 @@ mod tests {
     async fn resolves_buffdrive_via_mock_server() {
         let base_holder = Arc::new(std::sync::Mutex::new(String::new()));
         let bh = Arc::clone(&base_holder);
-        let base = spawn_mock_server(move |method, path, _raw| {
+        let base = spawn_mock_server(move |method, path, raw| {
             let base = bh.lock().unwrap().clone();
             match (method, path) {
                 ("GET", "/bd999") => {
@@ -1266,14 +1328,18 @@ mod tests {
                         r#"<html><head><title>Mario Kart 8.nsp - BUFFDRIVE</title></head><body><button onclick="window.location='{base}/bd999?pt=tok123'; return false;">DL</button></body></html>"#
                     );
                     format!(
-                        "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                        "HTTP/1.1 200 OK\r\nSet-Cookie: filehosting=abc; Path=/\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
                         body.len(),
                         body
                     )
                 }
-                ("GET", "/bd999?pt=tok123") => format!(
-                    "HTTP/1.1 302 Found\r\nLocation: {base}/files/MarioKart8.nsp\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
-                ),
+                ("GET", "/bd999?pt=tok123")
+                    if raw.to_ascii_lowercase().contains("cookie: filehosting=abc") =>
+                {
+                    format!(
+                        "HTTP/1.1 302 Found\r\nLocation: {base}/files/MarioKart8.nsp\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                    )
+                }
                 _ => "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
                     .to_string(),
             }
@@ -1301,13 +1367,14 @@ mod tests {
     async fn resolves_filekeeper_and_rejects_turnstile_challenge() {
         let base_holder = Arc::new(std::sync::Mutex::new(String::new()));
         let bh = Arc::clone(&base_holder);
-        let base = spawn_mock_server(move |method, path, _raw| {
+        let base = spawn_mock_server(move |method, path, raw| {
             let base = bh.lock().unwrap().clone();
+            let has_cookie = raw.to_ascii_lowercase().contains("cookie: file_code=fk123");
             match (method, path) {
                 ("GET", "/fk123/Hollow_Knight.nsp") => format!(
                     "HTTP/1.1 302 Found\r\nLocation: {base}/download\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
                 ),
-                ("GET", "/download") => {
+                ("GET", "/download") if has_cookie => {
                     let body = r#"<html><body><div id="download-countdown" data-has-password="false" data-has-captcha="false" data-code="fk123" data-countdown="5" data-rand="r1" data-referer="" data-method="Free download"></div></body></html>"#;
                     format!(
                         "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
@@ -1315,11 +1382,11 @@ mod tests {
                         body
                     )
                 }
-                ("POST", "/download") => format!(
-                    "HTTP/1.1 302 Found\r\nLocation: {base}/d/tok1/Hollow_Knight.nsp\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                ("POST", "/download") if has_cookie => format!(
+                    "HTTP/1.1 302 Found\r\nLocation: {base}/f/tok1\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
                 ),
-                ("HEAD", "/d/tok1/Hollow_Knight.nsp") => {
-                    "HTTP/1.1 200 OK\r\nContent-Length: 8192\r\nConnection: close\r\n\r\n"
+                ("HEAD", "/f/tok1") => {
+                    "HTTP/1.1 200 OK\r\nContent-Disposition: attachment; filename=\"Pokémon™ Hollow Knight.nsp\"\r\nContent-Length: 8192\r\nConnection: close\r\n\r\n"
                         .to_string()
                 }
                 ("GET", "/fkbad") => format!(
@@ -1348,16 +1415,16 @@ mod tests {
             &client,
             &loopback_config(),
             &format!("{base}/fk123/Hollow_Knight.nsp"),
-            "Hollow Knight.nsp",
+            "",
             "https://example.invalid/game",
             "romslab",
-            Some("Hollow Knight"),
+            Some("Pokémon™ Hollow Knight"),
             filename_matches_title,
             None,
         )
         .await
         .unwrap();
-        assert_eq!(cand.filename, "Hollow Knight.nsp");
+        assert_eq!(cand.filename, "Pokémon™ Hollow Knight.nsp");
         assert_eq!(cand.expected_size, Some(8192));
 
         let err = resolve_filekeeper_with_config(

@@ -1277,6 +1277,51 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn stream_http_download_outlives_metadata_timeout_while_progressing() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let handle = tokio::spawn(async move {
+            let Ok((mut socket, _)) = listener.accept().await else {
+                return;
+            };
+            let mut buf = [0u8; 4096];
+            let _ = socket.read(&mut buf).await;
+            let chunks = [b"aaaa".as_slice(), b"bbbb".as_slice(), b"cccc".as_slice()];
+            let mut head = format!(
+                "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n",
+                chunks.iter().map(|c| c.len()).sum::<usize>()
+            )
+            .into_bytes();
+            let _ = socket.write_all(&head).await;
+            head.clear();
+            for chunk in chunks {
+                let _ = socket.write_all(chunk).await;
+                let _ = socket.flush().await;
+                tokio::time::sleep(Duration::from_millis(60)).await;
+            }
+            let _ = socket.shutdown().await;
+        });
+
+        let client = HttpClient::with_config(
+            Duration::from_millis(100),
+            Arc::new(crate::http::HostRateLimiter::new(Duration::ZERO)),
+        )
+        .unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let final_path = dir.path().join("slow.bin");
+        let res = stream_http_download(
+            &format!("http://{addr}/slow.bin"),
+            &final_path,
+            StreamOptions::new("test").with_client(&client),
+        )
+        .await
+        .unwrap();
+        assert_eq!(fs::read(&final_path).unwrap(), b"aaaabbbbcccc");
+        assert_eq!(res.bytes_written, 12);
+        handle.abort();
+    }
+
+    #[tokio::test]
     async fn stream_http_download_preserves_part_on_cancel() {
         let dir = tempfile::tempdir().unwrap();
         let final_path = dir.path().join("cancel.bin");

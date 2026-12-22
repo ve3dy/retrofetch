@@ -26,7 +26,7 @@ use crate::transfer::{
 };
 use crate::types::{BiosCatalog, BiosFile, ProgressCallback, SourceError, SourceResult};
 
-pub const DEFAULT_LIBRETRO_IDENTIFIER: &str = "retroarch-system-bios-pack";
+pub const DEFAULT_LIBRETRO_IDENTIFIER: &str = "retroarch_bios";
 
 const BIOS_EXTENSIONS: &[&str] = &[".bin", ".rom", ".pce", ".zip", ".7z", ".iso"];
 
@@ -230,6 +230,12 @@ impl BiosSource {
         )
     }
 
+    fn is_minerva_info_url(url: &str) -> bool {
+        url::Url::parse(url)
+            .ok()
+            .is_some_and(|parsed| parsed.path().trim_end_matches('/') == "/rom")
+    }
+
     async fn minerva_files(&self, console: &str) -> SourceResult<Vec<BiosFile>> {
         let Some(path) = minerva_bios_path(console) else {
             return Ok(Vec::new());
@@ -339,8 +345,15 @@ impl BiosSource {
         }
 
         let mut files = self.minerva_files(&key).await?;
-        if files.is_empty() {
-            files = self.archive_files(&key).await?;
+        let minerva_files_are_direct = !files.is_empty()
+            && !files
+                .iter()
+                .any(|file| Self::is_minerva_info_url(&file.url));
+        if !minerva_files_are_direct {
+            let archive = self.archive_files(&key).await?;
+            if !archive.is_empty() {
+                files = archive;
+            }
         }
         files.sort_by(|a, b| {
             (a.size.is_none(), a.size.unwrap_or(0), a.filename.as_str()).cmp(&(
@@ -570,7 +583,7 @@ mod tests {
 
         let mut routes = HashMap::new();
         routes.insert(
-            "/metadata/retroarch-system-bios-pack".into(),
+            format!("/metadata/{DEFAULT_LIBRETRO_IDENTIFIER}"),
             (
                 200,
                 "application/json".into(),
@@ -578,7 +591,7 @@ mod tests {
             ),
         );
         routes.insert(
-            "/download/retroarch-system-bios-pack/system/scph5501.bin".into(),
+            format!("/download/{DEFAULT_LIBRETRO_IDENTIFIER}/system/scph5501.bin"),
             (
                 200,
                 "application/octet-stream".into(),

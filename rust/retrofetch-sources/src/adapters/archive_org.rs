@@ -8,7 +8,7 @@ use std::time::Duration;
 use reqwest::Method;
 use tokio::sync::Mutex;
 
-use retrofetch_core::catalog::{CatalogEntry, CatalogFile, build_catalog};
+use retrofetch_core::catalog::{CatalogEntry, CatalogFile, build_catalog, parse_nointro_name};
 use retrofetch_core::config::ConsoleEntry;
 
 use crate::adapters::minerva_http::{
@@ -172,23 +172,17 @@ impl ArchiveOrgSource {
         self
     }
 
-    fn metadata_url(&self) -> Option<String> {
-        let id = self.identifier.as_deref()?;
-        Some(format!(
-            "{}{}",
-            self.metadata_base_url,
-            quote_path_segment(id)
-        ))
+    fn metadata_url_for(&self, id: &str) -> String {
+        format!("{}{}", self.metadata_base_url, quote_path_segment(id))
     }
 
-    fn download_url(&self, filename: &str) -> Option<String> {
-        let id = self.identifier.as_deref()?;
-        Some(format!(
+    fn download_url_for(&self, id: &str, filename: &str) -> String {
+        format!(
             "{}{}/{}",
             self.download_base_url,
             quote_path_segment(id),
             quote_archive_filename(filename)
-        ))
+        )
     }
 
     fn is_catalog_file(&self, name: &str) -> bool {
@@ -215,10 +209,8 @@ impl ArchiveOrgSource {
         basename.contains('.')
     }
 
-    async fn fetch_metadata(&self) -> SourceResult<serde_json::Value> {
-        let Some(url) = self.metadata_url() else {
-            return Ok(serde_json::Value::Object(serde_json::Map::new()));
-        };
+    async fn fetch_metadata_for(&self, id: &str) -> SourceResult<serde_json::Value> {
+        let url = self.metadata_url_for(id);
         let stop = active_stop_token();
         if stop.as_ref().is_some_and(|t| t.is_cancelled()) {
             return Err(SourceError::cancelled_default());
@@ -246,13 +238,14 @@ impl ArchiveOrgSource {
         }
     }
 
-    async fn fetch_catalog_files(
+    async fn fetch_catalog_files_for_identifier(
         &self,
+        id: Option<&str>,
     ) -> SourceResult<(Vec<CatalogFile>, HashMap<String, FileMetaRecord>)> {
-        if self.identifier.is_none() {
+        let Some(id) = id else {
             return Ok((Vec::new(), HashMap::new()));
-        }
-        let metadata = self.fetch_metadata().await?;
+        };
+        let metadata = self.fetch_metadata_for(id).await?;
         let Some(raw_files) = metadata.get("files").and_then(serde_json::Value::as_array) else {
             return Ok((Vec::new(), HashMap::new()));
         };
@@ -272,9 +265,7 @@ impl ArchiveOrgSource {
             if !self.is_catalog_file(name) {
                 continue;
             }
-            let Some(url) = self.download_url(name) else {
-                continue;
-            };
+            let url = self.download_url_for(id, name);
             let size = coerce_json_size(obj.get("size"));
             files.push(CatalogFile {
                 filename: name.to_string(),
@@ -291,6 +282,115 @@ impl ArchiveOrgSource {
             );
         }
         Ok((files, meta_map))
+    }
+
+    async fn fetch_catalog_files(
+        &self,
+    ) -> SourceResult<(Vec<CatalogFile>, HashMap<String, FileMetaRecord>)> {
+        self.fetch_catalog_files_for_identifier(self.identifier.as_deref())
+            .await
+    }
+
+    fn advanced_search_url(&self, start: usize, rows: usize) -> Option<String> {
+        let id = self.identifier.as_deref()?;
+        let root = self.metadata_base_url.strip_suffix("metadata/")?;
+        let query = url::form_urlencoded::Serializer::new(String::new())
+            .append_pair("q", &format!("collection:{id}"))
+            .append_pair("fl[]", "identifier")
+            .append_pair("fl[]", "title")
+            .append_pair("rows", &rows.to_string())
+            .append_pair("start", &start.to_string())
+            .append_pair("output", "json")
+            .finish();
+        Some(format!("{root}advancedsearch.php?{query}"))
+    }
+
+    async fn fetch_collection_entries(&self) -> SourceResult<Vec<CatalogEntry>> {
+        const PAGE_ROWS: usize = 5000;
+        let mut entries = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        let mut start = 0usize;
+        while let Some(url) = self.advanced_search_url(start, PAGE_ROWS) {
+            let stop = active_stop_token();
+            if stop.as_ref().is_some_and(|t| t.is_cancelled()) {
+                return Err(SourceError::cancelled_default());
+            }
+            let mut opts = RequestOptions::metadata(SOURCE_NAME, self.metadata_url_policy.clone())
+                .require_html(false)
+                .max_body_bytes(Some(MAX_ARCHIVE_METADATA_BYTES));
+            opts.detect_cloudflare = false;
+            opts.cancel = stop;
+            let resp = match self.client.send(Method::GET, &url, opts).await {
+                Ok(resp) => resp,
+                Err(err) if !err.retryable && err.message.ends_with("HTTP 404") => break,
+                Err(err) => return Err(err),
+            };
+            let payload: serde_json::Value = serde_json::from_slice(&resp.body)
+                .map_err(|_| SourceError::permanent("archive.org search returned invalid JSON"))?;
+            let docs = payload
+                .pointer("/response/docs")
+                .and_then(serde_json::Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            for doc in &docs {
+                let Some(identifier) = doc.get("identifier").and_then(serde_json::Value::as_str)
+                else {
+                    continue;
+                };
+                let raw_title = doc
+                    .get("title")
+                    .and_then(serde_json::Value::as_str)
+                    .unwrap_or("");
+                let raw_title = raw_title.trim();
+                if raw_title.is_empty() {
+                    continue;
+                }
+                let prefix = format!("{}: ", self.console_entry.display_name);
+                let title_body = raw_title.strip_prefix(&prefix).unwrap_or(raw_title).trim();
+                let lower = title_body.to_ascii_lowercase();
+                if self
+                    .exclude_keywords
+                    .iter()
+                    .any(|kw| !kw.is_empty() && lower.contains(&kw.to_ascii_lowercase()))
+                {
+                    continue;
+                }
+                let parsed = parse_nointro_name(title_body);
+                let title = parsed.title.trim();
+                if title.is_empty() {
+                    continue;
+                }
+                let region = parsed
+                    .regions
+                    .first()
+                    .cloned()
+                    .unwrap_or_else(|| "Unknown".to_string());
+                let key = title.to_lowercase();
+                if !seen.insert(key) {
+                    continue;
+                }
+                entries.push(CatalogEntry {
+                    title: title.to_string(),
+                    region,
+                    files: vec![CatalogFile {
+                        filename: identifier.to_string(),
+                        url: format!("archive-item://{identifier}"),
+                        size: None,
+                    }],
+                    source: SOURCE_NAME.to_string(),
+                    tags: parsed.tags,
+                });
+            }
+            let total = payload
+                .pointer("/response/numFound")
+                .and_then(serde_json::Value::as_u64)
+                .unwrap_or(0) as usize;
+            start += docs.len();
+            if docs.is_empty() || start >= total || entries.len() >= MAX_METADATA_FILES {
+                break;
+            }
+        }
+        Ok(entries)
     }
 
     fn effective_priority(&self, region_priority: &[String]) -> Vec<String> {
@@ -331,7 +431,11 @@ impl ArchiveOrgSource {
         let (files, meta_map) = self.fetch_catalog_files().await?;
         guard.file_metadata.extend(meta_map);
 
-        let mut entries = build_catalog(&files, &priority, &self.exclude_keywords, true);
+        let mut entries = if files.is_empty() && self.identifier.is_some() {
+            self.fetch_collection_entries().await?
+        } else {
+            build_catalog(&files, &priority, &self.exclude_keywords, true)
+        };
         entries.retain(|entry| self.matches_region_filter(entry));
         for entry in &mut entries {
             entry.source = SOURCE_NAME.to_string();
@@ -413,6 +517,54 @@ impl SourceAdapter for ArchiveOrgSource {
             let Some(catalog_file) = entry.files.first() else {
                 return Ok(None);
             };
+            if let Some(child_id) = catalog_file.url.strip_prefix("archive-item://") {
+                let child_id = child_id.to_string();
+                let (child_files, meta_map) = self
+                    .fetch_catalog_files_for_identifier(Some(&child_id))
+                    .await?;
+                let Some(actual) = child_files.first() else {
+                    return Ok(None);
+                };
+                let meta = meta_map.get(&actual.filename).cloned().unwrap_or_default();
+                let mut candidate =
+                    DownloadCandidate::new(&actual.url, &actual.filename, SOURCE_NAME);
+                candidate.expected_size = actual.size;
+                candidate.expected_sha1 = meta.sha1;
+                candidate.expected_crc32 = meta.crc32;
+                candidate.extra.insert(
+                    "identifier".to_string(),
+                    serde_json::Value::String(child_id),
+                );
+                if let Some(md5) = meta.md5 {
+                    candidate
+                        .extra
+                        .insert("artifact_md5".to_string(), serde_json::Value::String(md5));
+                }
+                candidate.extra.insert(
+                    "catalog_title".to_string(),
+                    serde_json::Value::String(entry.title),
+                );
+                candidate.extra.insert(
+                    "catalog_region".to_string(),
+                    serde_json::Value::String(entry.region),
+                );
+                candidate.extra.insert(
+                    "catalog_files".to_string(),
+                    serde_json::Value::Array(
+                        child_files
+                            .iter()
+                            .map(|f| {
+                                serde_json::json!({
+                                    "filename": f.filename,
+                                    "url": f.url,
+                                    "size": f.size,
+                                })
+                            })
+                            .collect(),
+                    ),
+                );
+                return Ok(Some(candidate));
+            }
             let meta = {
                 let guard = self.cache.lock().await;
                 guard
@@ -631,6 +783,83 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let saved = source.download(&candidate, tmp.path(), None).await.unwrap();
         assert_eq!(std::fs::read(&saved).unwrap(), b"nes-rom-bytes");
+    }
+
+    #[tokio::test]
+    async fn resolves_collection_member_metadata() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let origin = format!("http://127.0.0.1:{}", addr.port());
+        tokio::spawn(async move {
+            loop {
+                let Ok((mut socket, _)) = listener.accept().await else {
+                    break;
+                };
+                let mut buf = [0u8; 4096];
+                let n = socket.read(&mut buf).await.unwrap_or(0);
+                let req = String::from_utf8_lossy(&buf[..n]);
+                let path = req
+                    .lines()
+                    .next()
+                    .and_then(|line| line.split_whitespace().nth(1))
+                    .unwrap_or("/");
+                let (status, body) = if path.starts_with("/advancedsearch.php?") {
+                    (
+                        200,
+                        serde_json::to_vec(&serde_json::json!({
+                            "response": {
+                                "numFound": 1,
+                                "docs": [{"identifier": "combat_child", "title": "NES: Combat"}]
+                            }
+                        }))
+                        .unwrap(),
+                    )
+                } else if path == "/metadata/atari_2600_library" {
+                    (200, br#"{"files":[]}"#.to_vec())
+                } else if path == "/metadata/combat_child" {
+                    (
+                        200,
+                        serde_json::to_vec(&serde_json::json!({
+                            "files": [{"name": "Combat (USA).nes", "size": "10"}]
+                        }))
+                        .unwrap(),
+                    )
+                } else if path == "/download/combat_child/Combat%20%28USA%29.nes" {
+                    (200, b"combat-run".to_vec())
+                } else {
+                    (404, Vec::new())
+                };
+                let reason = if status == 200 { "OK" } else { "Not Found" };
+                let head = format!(
+                    "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                    body.len()
+                );
+                let _ = socket.write_all(head.as_bytes()).await;
+                let _ = socket.write_all(&body).await;
+            }
+        });
+
+        let source = ArchiveOrgSource::with_client_and_base_url(
+            sample_console(Some("atari_2600_library")),
+            fast_client(),
+            format!("{origin}/metadata/"),
+            format!("{origin}/download/"),
+        );
+        let candidate = source
+            .find_url_for_game("Combat", &[])
+            .await
+            .unwrap()
+            .expect("collection candidate");
+        assert_eq!(candidate.filename, "Combat (USA).nes");
+        assert_eq!(candidate.expected_size, Some(10));
+        assert_eq!(
+            candidate.url,
+            format!("{origin}/download/combat_child/Combat%20%28USA%29.nes")
+        );
+
+        let tmp = tempfile::tempdir().unwrap();
+        let saved = source.download(&candidate, tmp.path(), None).await.unwrap();
+        assert_eq!(std::fs::read(&saved).unwrap(), b"combat-run");
     }
 
     #[tokio::test]

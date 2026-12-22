@@ -1251,7 +1251,7 @@ fn managed_paths_for_platform(base: &Path, is_windows: bool) -> QbittorrentResul
     }
     let root = base.join("qbittorrent");
     let profile = root.join("profile");
-    let config_name = if is_windows {
+    let config_name = if is_windows || cfg!(target_os = "macos") {
         "qBittorrent.ini"
     } else {
         "qBittorrent.conf"

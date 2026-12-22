@@ -17,7 +17,7 @@ use retrofetch_core::catalog::{CatalogEntry, CatalogFile, build_catalog};
 use retrofetch_core::config::ConsoleEntry;
 use retrofetch_core::sanitize::sanitize_filename_for_dir;
 
-use crate::http::{HttpClient, MAX_METADATA_BYTES, RequestOptions, UrlPolicy, host_matches};
+use crate::http::{HttpClient, RequestOptions, UrlPolicy, host_matches};
 use crate::transfer::{
     StreamOptions, active_event_bus, active_pause_flag, active_stop_token, stream_http_download,
 };
@@ -33,6 +33,7 @@ pub const DEFAULT_ALLOWED_HOSTS: &[&str] = &["minerva-archive.org", "myrient.eri
 const MAX_CATALOG_FILES: usize = 20_000;
 const MAX_CATALOG_PAGES: usize = 200;
 const MAX_CONCURRENT_SUBDIRS: usize = 4;
+const MAX_DIRECTORY_BYTES: usize = 32 * 1024 * 1024;
 
 const ARCHIVE_SUFFIXES: &[&str] = &[".zip", ".7z", ".rar"];
 const FALLBACK_FILE_SUFFIXES: &[&str] = &[
@@ -342,7 +343,8 @@ impl MinervaHttpSource {
         }
         let mut opts = RequestOptions::metadata(SOURCE_NAME, self.url_policy.clone())
             .require_html(false)
-            .max_body_bytes(Some(MAX_METADATA_BYTES));
+            .max_body_bytes(Some(MAX_DIRECTORY_BYTES));
+        opts.timeout = Some(Duration::from_secs(120));
         opts.cancel = stop;
         let resp = self.client.send(Method::GET, url, opts).await?;
         Ok(resp.text())

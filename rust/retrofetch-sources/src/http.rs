@@ -2,6 +2,8 @@
 //! metadata body caps, Cloudflare challenge detection, and optional Chrome impersonation.
 
 use std::collections::HashMap;
+#[cfg(feature = "impersonate")]
+use std::sync::OnceLock;
 use std::sync::{Arc, LazyLock, Mutex, Once};
 use std::time::{Duration, Instant};
 
@@ -381,6 +383,13 @@ impl HttpResponse {
     pub fn header(&self, name: &str) -> Option<&str> {
         self.headers.get(name).and_then(|v| v.to_str().ok())
     }
+
+    /// Read a header as text, decoding raw UTF-8 bytes that `HeaderValue::to_str` rejects.
+    pub fn header_lossy(&self, name: &str) -> Option<String> {
+        self.headers
+            .get(name)
+            .map(|value| String::from_utf8_lossy(value.as_bytes()).into_owned())
+    }
 }
 
 /// Per-request configuration for `HttpClient::send`.
@@ -462,7 +471,10 @@ impl RequestOptions {
 #[derive(Debug, Clone)]
 pub struct HttpClient {
     client: reqwest::Client,
+    default_timeout: Duration,
     rate_limiter: Arc<HostRateLimiter>,
+    #[cfg(feature = "impersonate")]
+    impersonate: Arc<OnceLock<Option<ImpersonateClient>>>,
 }
 
 impl HttpClient {
@@ -479,14 +491,21 @@ impl HttpClient {
         ensure_crypto_provider();
         let client = reqwest::Client::builder()
             .user_agent(USER_AGENT)
-            .timeout(timeout)
+            // Keep the total timeout per metadata request, not on the client:
+            // streamed downloads through `inner()` can take longer than the
+            // metadata timeout while still making progress.
+            .connect_timeout(timeout)
+            .read_timeout(timeout)
             .pool_max_idle_per_host(10)
             .redirect(reqwest::redirect::Policy::none())
             .build()
             .map_err(|_| SourceError::unavailable("failed to initialize HTTP client"))?;
         Ok(Self {
             client,
+            default_timeout: timeout,
             rate_limiter,
+            #[cfg(feature = "impersonate")]
+            impersonate: Arc::new(OnceLock::new()),
         })
     }
 
@@ -501,7 +520,221 @@ impl HttpClient {
     /// Execute an HTTP request with manual redirect validation, cross-host sensitive
     /// header stripping (`Authorization`, `Proxy-Authorization`, `Cookie`), rate
     /// limiting, streaming body size capping, and Cloudflare challenge detection.
+    ///
+    /// With the `impersonate` feature, a Cloudflare challenge or 403/503 response is
+    /// retried through the browser-TLS client.
     pub async fn send(
+        &self,
+        method: Method,
+        url: &str,
+        opts: RequestOptions,
+    ) -> SourceResult<HttpResponse> {
+        #[cfg(feature = "impersonate")]
+        {
+            let retry_method = method.clone();
+            let retry_opts = opts.clone();
+            let err = match self.send_reqwest(method, url, opts).await {
+                Ok(resp) => return Ok(resp),
+                Err(err) => err,
+            };
+            if err.cloudflare_blocked
+                || err.message.ends_with(" HTTP 403")
+                || err.message.ends_with(" HTTP 503")
+            {
+                return self.send_impersonated(retry_method, url, retry_opts).await;
+            }
+            Err(err)
+        }
+        #[cfg(not(feature = "impersonate"))]
+        {
+            self.send_reqwest(method, url, opts).await
+        }
+    }
+
+    #[cfg(feature = "impersonate")]
+    fn impersonate_client(&self) -> SourceResult<&ImpersonateClient> {
+        let timeout = self.default_timeout;
+        self.impersonate
+            .get_or_init(|| ImpersonateClient::chrome149(timeout).ok())
+            .as_ref()
+            .ok_or_else(|| SourceError::unavailable("failed to initialize impersonate client"))
+    }
+
+    #[cfg(feature = "impersonate")]
+    async fn send_impersonated(
+        &self,
+        method: Method,
+        url: &str,
+        opts: RequestOptions,
+    ) -> SourceResult<HttpResponse> {
+        let client = self.impersonate_client()?;
+        let mut current_url = opts.policy.validate(url)?;
+        let mut current_method = method;
+        let mut current_headers = opts.headers;
+        let mut current_form = opts.form;
+
+        let max_hops = opts.max_redirects.max(1);
+        for _ in 0..max_hops {
+            if opts
+                .cancel
+                .as_ref()
+                .is_some_and(CancellationToken::is_cancelled)
+            {
+                return Err(SourceError::cancelled_default());
+            }
+
+            current_url = opts.policy.validate(current_url.as_str())?;
+            self.rate_limiter
+                .wait_for_slot(
+                    current_url.as_str(),
+                    &opts.source_name,
+                    opts.cancel.as_ref(),
+                    opts.check_circuit,
+                )
+                .await?;
+
+            let mut req = client
+                .inner()
+                .request(current_method.clone(), current_url.as_str())
+                .headers(current_headers.clone());
+            if let Some(form) = &current_form {
+                let encoded = url::form_urlencoded::Serializer::new(String::new())
+                    .extend_pairs(form.iter().map(|(k, v)| (k.as_str(), v.as_str())))
+                    .finish();
+                req = req
+                    .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
+                    .body(encoded);
+            }
+
+            let resp = req.send().await.map_err(|_| {
+                SourceError::unavailable(format!(
+                    "{} impersonated request failed",
+                    opts.source_name
+                ))
+            })?;
+            let status = resp.status();
+            let headers = resp.headers().clone();
+            self.rate_limiter
+                .record_status(current_url.as_str(), status.as_u16());
+
+            let is_redirect = matches!(status.as_u16(), 301 | 302 | 303 | 307 | 308);
+            if is_redirect && opts.follow_redirects {
+                let location = headers
+                    .get(header::LOCATION)
+                    .and_then(|v| v.to_str().ok())
+                    .filter(|s| !s.is_empty())
+                    .ok_or_else(|| {
+                        SourceError::permanent(format!(
+                            "{} redirect has no destination",
+                            opts.source_name
+                        ))
+                    })?;
+                let next_raw = current_url.join(location).map_err(|_| {
+                    SourceError::permanent("archive returned an unsupported or unsafe URL")
+                })?;
+                let next_url = opts.policy.validate(next_raw.as_str())?;
+                if is_cross_origin(&current_url, &next_url) {
+                    strip_sensitive_headers(&mut current_headers);
+                }
+                if status == StatusCode::SEE_OTHER
+                    || (current_method == Method::POST
+                        && matches!(status, StatusCode::MOVED_PERMANENTLY | StatusCode::FOUND))
+                {
+                    current_method = Method::GET;
+                    current_form = None;
+                }
+                current_url = next_url;
+                continue;
+            }
+            if is_redirect && !opts.follow_redirects {
+                return Ok(HttpResponse {
+                    url: current_url,
+                    status,
+                    headers,
+                    body: Vec::new(),
+                });
+            }
+
+            let expect_body = current_method != Method::HEAD && status != StatusCode::NO_CONTENT;
+            let mut body = Vec::new();
+            if expect_body {
+                if opts.require_html {
+                    let ct = headers
+                        .get(header::CONTENT_TYPE)
+                        .and_then(|v| v.to_str().ok())
+                        .unwrap_or("")
+                        .to_ascii_lowercase();
+                    if !ct.contains("text/html") {
+                        return Err(SourceError::permanent(format!(
+                            "{} expected an HTML metadata page",
+                            opts.source_name
+                        )));
+                    }
+                }
+                if let Some(cap) = opts.max_body_bytes
+                    && resp.content_length().is_some_and(|len| len > cap as u64)
+                {
+                    return Err(SourceError::permanent(format!(
+                        "{} metadata page is too large",
+                        opts.source_name
+                    )));
+                }
+                let bytes = resp.bytes().await.map_err(|_| {
+                    SourceError::unavailable(format!(
+                        "{} impersonated body read failed",
+                        opts.source_name
+                    ))
+                })?;
+                if let Some(cap) = opts.max_body_bytes
+                    && bytes.len() > cap
+                {
+                    return Err(SourceError::permanent(format!(
+                        "{} metadata page is too large",
+                        opts.source_name
+                    )));
+                }
+                body = bytes.to_vec();
+            }
+
+            if opts.detect_cloudflare && expect_body {
+                let text = String::from_utf8_lossy(&body);
+                if is_cloudflare_challenge(&text) {
+                    return Err(SourceError::cloudflare_blocked(format!(
+                        "{} requires an interactive Cloudflare challenge",
+                        opts.source_name
+                    )));
+                }
+            }
+
+            if status.is_client_error() || status.is_server_error() {
+                let retry_after = parse_retry_after(&headers);
+                let retryable = status == StatusCode::REQUEST_TIMEOUT
+                    || status == StatusCode::TOO_MANY_REQUESTS
+                    || status.is_server_error();
+                return Err(SourceError {
+                    message: format!("{} HTTP {}", opts.source_name, status.as_u16()),
+                    retryable,
+                    retry_after,
+                    cancelled: false,
+                    cloudflare_blocked: false,
+                });
+            }
+
+            return Ok(HttpResponse {
+                url: current_url,
+                status,
+                headers,
+                body,
+            });
+        }
+
+        Err(SourceError::permanent(format!(
+            "{} too many metadata redirects",
+            opts.source_name
+        )))
+    }
+
+    async fn send_reqwest(
         &self,
         method: Method,
         url: &str,
@@ -536,9 +769,7 @@ impl HttpClient {
                 .client
                 .request(current_method.clone(), current_url.clone())
                 .headers(current_headers.clone());
-            if let Some(timeout) = opts.timeout {
-                req = req.timeout(timeout);
-            }
+            req = req.timeout(opts.timeout.unwrap_or(self.default_timeout));
             if let Some(form) = &current_form {
                 let encoded = url::form_urlencoded::Serializer::new(String::new())
                     .extend_pairs(form.iter().map(|(k, v)| (k.as_str(), v.as_str())))
@@ -745,6 +976,7 @@ impl ImpersonateClient {
     pub fn chrome149(timeout: Duration) -> SourceResult<Self> {
         let client = wreq::Client::builder()
             .emulation(wreq_util::Profile::Chrome149)
+            .cookie_store(true)
             .timeout(timeout)
             .redirect(wreq::redirect::Policy::none())
             .build()
@@ -957,5 +1189,46 @@ mod tests {
             .unwrap_err();
         assert!(cf_err.cloudflare_blocked);
         assert!(!cf_err.retryable);
+    }
+
+    #[cfg(feature = "impersonate")]
+    #[tokio::test]
+    async fn cloudflare_challenge_retries_with_chrome_impersonation() {
+        let (base, _handle) = spawn_http_server(|req| {
+            if req.to_ascii_lowercase().contains("user-agent: retrofetch/") {
+                let body = "<html><title>Just a moment...</title></html>";
+                format!(
+                    "HTTP/1.1 403 Forbidden\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                    body.len(),
+                    body
+                )
+                .into_bytes()
+            } else {
+                let body = "<html><body>served</body></html>";
+                format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                    body.len(),
+                    body
+                )
+                .into_bytes()
+            }
+        })
+        .await;
+
+        let client = HttpClient::with_config(
+            Duration::from_secs(5),
+            Arc::new(HostRateLimiter::new(Duration::ZERO)),
+        )
+        .unwrap();
+        let opts = RequestOptions::metadata(
+            "test",
+            UrlPolicy::AllowHttpForHosts(vec!["127.0.0.1".into()]),
+        );
+        let resp = client
+            .send(Method::GET, &format!("{base}/page"), opts)
+            .await
+            .unwrap();
+        assert_eq!(resp.status, StatusCode::OK);
+        assert!(resp.text().contains("served"));
     }
 }
